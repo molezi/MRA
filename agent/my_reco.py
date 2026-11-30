@@ -62,7 +62,7 @@ def 读一艘船(context: Context, image, 格子表: dict) -> list:
     """
     可强化, _ = 读一艘船详情(context, image, 格子表)
     return 可强化
-def 读一艘船详情(context: Context, image, 格子表: dict):
+def 读一艘船详情(context: Context, image, 格子表: dict, 遇可强化即停: bool = False):
     """读一艘船四个格子，返回 (可强化属性列表, 每格详情dict)。
     详情格式：{属性名: "读到的原始文字" 或 "<未命中>"}，用于排查识别问题。
     """
@@ -83,6 +83,8 @@ def 读一艘船详情(context: Context, image, 格子表: dict):
         有数字 = any(c.isdigit() for c in 文字)
         if 有加号 or 有数字:
             可强化.append(属性名)
+            if 遇可强化即停:
+                break
     return 可强化, 详情
 def 读船名(context: Context, image, 点击框: list) -> str:
     """复用"读强化格子"OCR 节点，读点击框位置的船名。"""
@@ -126,8 +128,10 @@ class ReadMaterialValues(CustomRecognition):
             "装甲": [1172, 178, 77, 31],
             "对空": [1172, 214, 77, 31],
         }
+        待查属性 = [a for a in st.当前船可强化属性 if a in 数值框] if st.当前船可强化属性 else list(数值框)
         数值 = {}
-        for 属性名, roi in 数值框.items():
+        for 属性名 in 待查属性:
+            roi = 数值框[属性名]
             reco = context.run_recognition(
                 "读素材数值",
                 argv.image,
@@ -155,8 +159,10 @@ class ReadEnhanceResult(CustomRecognition):
             "装甲": [1204, 291, 53, 30],
             "对空": [1204, 377, 53, 30],
         }
+        待查属性 = [a for a in st.当前船可强化属性 if a in 行框] if st.当前船可强化属性 else list(行框)
         结果 = {}
-        for 属性名, roi in 行框.items():
+        for 属性名 in 待查属性:
+            roi = 行框[属性名]
             reco = context.run_recognition(
                 "读强化结果",
                 argv.image,
@@ -178,7 +184,7 @@ class ReadEnhanceResult(CustomRecognition):
 class SelectShipToUpgrade(CustomRecognition):
     def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg):
         for i, 船 in enumerate(船位表):
-            可强化属性, 详情 = 读一艘船详情(context, argv.image, 船["格子"])
+            可强化属性, 详情 = 读一艘船详情(context, argv.image, 船["格子"], 遇可强化即停=True)
             记录识别("select_ship_to_upgrade", f"船位{i + 1} 可强化={可强化属性 or '无'} 格子={详情}")
             # 与 enhance 相反：四个格子都没有 + / 数字（可强化属性为空）→ 视为已强化满
             if not 可强化属性:

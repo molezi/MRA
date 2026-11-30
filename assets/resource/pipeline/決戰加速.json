@@ -1,0 +1,104 @@
+{
+    "决战快速点击窗口已关闭": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "追击",
+                    "放弃"
+                ],
+                "roi": [
+                    360,
+                    420,
+                    560,
+                    90
+                ]
+            }
+        },
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0
+    },
+    "决战快速点击补点": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "追击"
+                ],
+                "roi": [
+                    396,
+                    446,
+                    91,
+                    44
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 0,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "timeout": 2000,
+        "next": [
+            "决战快速点击窗口已关闭"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战快速放弃窗口已关闭": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "追击",
+                    "放弃"
+                ],
+                "roi": [
+                    360,
+                    420,
+                    560,
+                    90
+                ]
+            }
+        },
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0
+    },
+    "决战快速放弃补点": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "放弃"
+                ],
+                "roi": [
+                    796,
+                    447,
+                    84,
+                    43
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 0,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "timeout": 2000,
+        "next": [
+            "决战快速放弃窗口已关闭"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    }
+}

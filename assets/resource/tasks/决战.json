@@ -7,13 +7,458 @@
             "description": "./docs/刷决战.md",
             "option": [
                 "决战选择关卡",
+                "决战追击策略",
                 "第一关指定开局潜艇",
                 "第二关指定开局潜艇",
                 "决战打完次数",
                 "决战船舱满自动拆船（危险功能）",
                 "决战使用奇尔沙治"
             ],
-            "pipeline_override": {}
+            "pipeline_override": {
+                "决战开始出征": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "rate_limit": 200
+                },
+                "决战开始战斗": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "roi": [
+                        1020,
+                        610,
+                        250,
+                        100
+                    ],
+                    "rate_limit": 200
+                },
+                "决战阵型": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 350
+                },
+                "决战追击": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战追击检查SS1": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战追击检查SS2": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战追击检查SS3": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战追击检查SS4": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战追击检查SS5": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战追击检查其他船1": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战追击检查其他船2": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战追击检查其他船3": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战追击检查其他船4": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战追击检查其他船5": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战点击继续": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战再点继续": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战开始出征2": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "rate_limit": 200
+                },
+                "决战阵型2": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 350
+                },
+                "决战点击继续2": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战再点继续2": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战开始出征BOSS": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "rate_limit": 200
+                },
+                "决战开始出征BOSS2": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "rate_limit": 200
+                },
+                "决战阵型BOSS": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 350
+                },
+                "决战阵型BOSS2": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 350
+                },
+                "决战点击继续BOSS": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战再点继续BOSS": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战点击继续BOSS2": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战再点继续BOSS2": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战开始出征3": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "rate_limit": 200
+                },
+                "决战阵型3": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 350
+                },
+                "决战点击继续3": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战再点继续3": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战开始出征BOSS3": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "rate_limit": 200
+                },
+                "决战阵型BOSS3": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 350
+                },
+                "决战点击继续BOSS3": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战再点继续BOSS3": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战开始出征4": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "rate_limit": 200
+                },
+                "决战阵型4": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 350
+                },
+                "决战点击继续4": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战再点继续4": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战开始出征BOSS4": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "rate_limit": 200
+                },
+                "决战阵型BOSS4": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 350
+                },
+                "决战点击继续BOSS4": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战再点继续BOSS4": {
+                    "pre_delay": 0,
+                    "post_delay": 100,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战追击点击": {
+                    "pre_delay": 0,
+                    "post_delay": 150,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 1200,
+                    "next": [
+                        "决战快速点击窗口已关闭"
+                    ],
+                    "on_error": [
+                        "决战快速点击窗口已关闭",
+                        "决战快速点击补点",
+                        "任务出错"
+                    ]
+                },
+                "决战追击放弃": {
+                    "pre_delay": 0,
+                    "post_delay": 150,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 1200,
+                    "next": [
+                        "决战快速放弃窗口已关闭"
+                    ],
+                    "on_error": [
+                        "决战快速放弃窗口已关闭",
+                        "决战快速放弃补点",
+                        "任务出错"
+                    ]
+                },
+                "决战决策1": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战决策2": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战决策3": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战决策4": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战检测经验将满": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战检测拥有点数": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战检测等级小于9": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战检测等级": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战检测等级大于2": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战检测紫貂技能": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战检测紫貂技能2": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战购买经验值": {
+                    "pre_delay": 0,
+                    "post_delay": 250,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "使用紫貂技能后购买经验": {
+                    "pre_delay": 0,
+                    "post_delay": 250,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "使用紫貂技能后购买经验1": {
+                    "pre_delay": 0,
+                    "post_delay": 250,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                }
+            }
         }
     ],
     "option": {
@@ -179,6 +624,256 @@
                                 228,
                                 238
                             ]
+                        }
+                    }
+                }
+            ]
+        },
+        "决战追击策略": {
+            "description": "有资源图标的点（不看数字）及每小关Boss必定追击。其他点在追击弹窗中只检查右侧敌方红旗：存在则追击，连续两帧消失则放弃；左侧我方红旗不参与判断。画面或资源点识别不确定时追击。",
+            "cases": [
+                {
+                    "name": "原有智能追击",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "资源点/Boss/旗舰判断",
+                    "pipeline_override": {
+                        "决战进入编队": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "decisive_capture_map",
+                                    "custom_action_param": {}
+                                }
+                            },
+                            "post_wait_freezes": 0
+                        },
+                        "决战检查编队": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "decisive_capture_map",
+                                    "custom_action_param": {}
+                                }
+                            },
+                            "post_wait_freezes": 0
+                        },
+                        "决战开始出征": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "decisive_begin_battle",
+                                    "custom_action_param": {
+                                        "boss": false
+                                    }
+                                }
+                            },
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战阵型",
+                                "决战点击继续",
+                                "[JumpBack]决战开始战斗",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战阵型": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战点击继续",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战开始出征2": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "decisive_begin_battle",
+                                    "custom_action_param": {
+                                        "boss": false
+                                    }
+                                }
+                            },
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战阵型2",
+                                "决战点击继续2",
+                                "[JumpBack]决战开始战斗",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战阵型2": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战点击继续2",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战开始出征BOSS": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "decisive_begin_battle",
+                                    "custom_action_param": {
+                                        "boss": true
+                                    }
+                                }
+                            },
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战阵型BOSS",
+                                "决战点击继续BOSS",
+                                "[JumpBack]决战开始战斗",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战开始出征BOSS2": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "decisive_begin_battle",
+                                    "custom_action_param": {
+                                        "boss": true
+                                    }
+                                }
+                            },
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战阵型BOSS2",
+                                "决战点击继续BOSS2",
+                                "[JumpBack]决战开始战斗",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战阵型BOSS": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战点击继续BOSS",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战阵型BOSS2": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战点击继续BOSS2",
+                                "[JumpBack]决战开始战斗",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战开始出征3": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "decisive_begin_battle",
+                                    "custom_action_param": {
+                                        "boss": false
+                                    }
+                                }
+                            },
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战阵型3",
+                                "决战点击继续3",
+                                "[JumpBack]决战开始战斗",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战阵型3": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战点击继续3",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战开始出征BOSS3": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "decisive_begin_battle",
+                                    "custom_action_param": {
+                                        "boss": true
+                                    }
+                                }
+                            },
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战阵型BOSS3",
+                                "决战点击继续BOSS3",
+                                "[JumpBack]决战开始战斗",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战阵型BOSS3": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战点击继续BOSS3",
+                                "[JumpBack]决战开始战斗",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战开始出征4": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "decisive_begin_battle",
+                                    "custom_action_param": {
+                                        "boss": false
+                                    }
+                                }
+                            },
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战阵型4",
+                                "决战点击继续4",
+                                "[JumpBack]决战开始战斗",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战阵型4": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战点击继续4",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战开始出征BOSS4": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "decisive_begin_battle",
+                                    "custom_action_param": {
+                                        "boss": true
+                                    }
+                                }
+                            },
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战阵型BOSS4",
+                                "决战点击继续BOSS4",
+                                "[JumpBack]决战开始战斗",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战阵型BOSS4": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "决战点击继续BOSS4",
+                                "[JumpBack]决战开始战斗",
+                                "[JumpBack]决战追击"
+                            ]
+                        },
+                        "决战追击": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "decisive_choose_pursuit",
+                                    "custom_action_param": {}
+                                }
+                            },
+                            "next": [
+                                "决战追击点击"
+                            ],
+                            "post_wait_freezes": 0
                         }
                     }
                 }

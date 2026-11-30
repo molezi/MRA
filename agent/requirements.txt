@@ -8,3 +8,6 @@ MaaFw==5.16.1
 
 # loguru：logger.py 的日志美化库（缺失时会自动回退到标准库 logging，但仍建议安装）。
 loguru
+
+# 决战资源图标及旗舰红旗识别（无需额外 OpenCV 或 GPU 推理）。
+numpy>=1.23

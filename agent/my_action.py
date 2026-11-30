@@ -28,11 +28,13 @@ class ResetEnhanceState(CustomAction):
 @AgentServer.custom_action("judge_material")
 class JudgeMaterial(CustomAction):
     def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        reco = context.run_recognition(
-            "读素材数值并判断",
-            context.tasker.controller.cached_image,
-        )
-        数值 = 取识别detail(reco)
+        数值 = 取识别detail(getattr(argv, "reco_detail", None))
+        if not 数值:
+            reco = context.run_recognition(
+                "读素材数值并判断",
+                context.tasker.controller.cached_image,
+            )
+            数值 = 取识别detail(reco)
         # 强化前：能强化但自动选择后数值=0 → 该属性素材耗尽（只播报新增的）
         新耗尽 = [
             a for a in st.当前船可强化属性
@@ -57,11 +59,13 @@ class JudgeMaterial(CustomAction):
 @AgentServer.custom_action("judge_enhance_result")
 class JudgeEnhanceResult(CustomAction):
     def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        reco = context.run_recognition(
-            "读强化结果并判断",
-            context.tasker.controller.cached_image,
-        )
-        结果 = 取识别detail(reco)
+        结果 = 取识别detail(getattr(argv, "reco_detail", None))
+        if not 结果:
+            reco = context.run_recognition(
+                "读强化结果并判断",
+                context.tasker.controller.cached_image,
+            )
+            结果 = 取识别detail(reco)
         # 能强化但强化后仍非 MAX（含 OCR 漏读）→ 该素材不足以顶满，判定耗尽
         未满属性 = [a for a in st.当前船可强化属性 if 结果.get(a) != "MAX"]
         新耗尽 = [a for a in 未满属性 if a not in st.已耗尽属性]
@@ -76,11 +80,14 @@ class JudgeEnhanceResult(CustomAction):
 @AgentServer.custom_action("report_upgrade_done")
 class ReportUpgradeDone(CustomAction):
     def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        reco = context.run_recognition(
-            "技能升级完成播报",
-            context.tasker.controller.cached_image,
-        )
-        等级 = 取识别detail(reco).get("技能等级", "未识别")
+        detail = 取识别detail(getattr(argv, "reco_detail", None))
+        if not detail:
+            reco = context.run_recognition(
+                "技能升级完成播报",
+                context.tasker.controller.cached_image,
+            )
+            detail = 取识别detail(reco)
+        等级 = detail.get("技能等级", "未识别")
         logger.info(f"{st.当前船名}：技能升级完成（当前等级 {等级}）")
         return True
 # ========== 动作4：重置hit次数 ==========
