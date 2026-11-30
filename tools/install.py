@@ -46,43 +46,31 @@ def install_deps():
         print('请先下载 MaaFramework 到 "deps" 目录')
         sys.exit(1)
 
-    if os_name == "android":
-        shutil.copytree(
-            working_dir / "deps" / "bin",
-            install_path,
-            dirs_exist_ok=True,
-        )
-        shutil.copytree(
-            working_dir / "deps" / "share" / "MaaAgentBinary",
-            install_path / "MaaAgentBinary",
-            dirs_exist_ok=True,
-        )
-    else:
-        platform_tag = get_dotnet_platform_tag()
-        shutil.copytree(
-            working_dir / "deps" / "bin",
-            install_path / "runtimes" / platform_tag / "native",
-            ignore=shutil.ignore_patterns(
-                "*MaaDbgControlUnit*",
-                "*MaaThriftControlUnit*",
-                "*MaaRpc*",
-                "*MaaHttp*",
-                "plugins",
-                "*.node",
-                "*MaaPiCli*",
-            ),
-            dirs_exist_ok=True,
-        )
-        shutil.copytree(
-            working_dir / "deps" / "share" / "MaaAgentBinary",
-            install_path / "libs" / "MaaAgentBinary",
-            dirs_exist_ok=True,
-        )
-        shutil.copytree(
-            working_dir / "deps" / "bin" / "plugins",
-            install_path / "plugins" / platform_tag,
-            dirs_exist_ok=True,
-        )
+    platform_tag = get_dotnet_platform_tag()
+    shutil.copytree(
+        working_dir / "deps" / "bin",
+        install_path / "runtimes" / platform_tag / "native",
+        ignore=shutil.ignore_patterns(
+            "*MaaDbgControlUnit*",
+            "*MaaThriftControlUnit*",
+            "*MaaRpc*",
+            "*MaaHttp*",
+            "plugins",
+            "*.node",
+            "*MaaPiCli*",
+        ),
+        dirs_exist_ok=True,
+    )
+    shutil.copytree(
+        working_dir / "deps" / "share" / "MaaAgentBinary",
+        install_path / "libs" / "MaaAgentBinary",
+        dirs_exist_ok=True,
+    )
+    shutil.copytree(
+        working_dir / "deps" / "bin" / "plugins",
+        install_path / "plugins" / platform_tag,
+        dirs_exist_ok=True,
+    )
 
 
 def install_resource():
@@ -124,7 +112,7 @@ def install_agent():
 
     py_src = working_dir / "python-embed"
     if not py_src.exists():
-        # 未提供内嵌 Python（例如 android 或本地手动运行）：保留 interface.json
+        # 未提供内嵌 Python（例如本地手动运行）：保留 interface.json
         # 中原有的 agent 配置，不做改动。
         print("未找到 python-embed，跳过内嵌 Python 打包与 agent 段改写。")
         return

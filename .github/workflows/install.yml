@@ -65,7 +65,6 @@ jobs:
     needs: meta
     # 按平台使用原生 runner：install_python.py 下载“当前运行平台”的 Python，
     # 必须在目标平台上执行才能得到该平台可用的内嵌解释器。
-    # Android 端不再由本 workflow 交叉打包，改用 MaaFwApp（见 android.yml）。
     runs-on: ${{ matrix.runs-on }}
     env:
       PYTHONUTF8: "1"
@@ -269,11 +268,3 @@ jobs:
           body: ${{ needs.changelog.outputs.release_body }}
           draft: false
           prerelease: ${{ needs.meta.outputs.is_prerelease == 'true' }}
-      - name: Trigger MirrorChyanUploading
-        if: ${{ github.repository_owner == 'Saratoga-Official' }}
-        shell: bash
-        run: |
-          gh workflow run --repo $GITHUB_REPOSITORY mirrorchyan_release.yml -f tag=${{ needs.meta.outputs.tag }}
-          gh workflow run --repo $GITHUB_REPOSITORY mirrorchyan_release_note.yml -f tag=${{ needs.meta.outputs.tag }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
