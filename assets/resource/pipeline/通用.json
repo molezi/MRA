@@ -859,36 +859,36 @@
         "template": "通用/领取奖励.png",
         "action": "Click",
         "post_delay": 400,
+        "post_wait_freezes": 500,
+        "rate_limit": 250,
         "next": [
             "[JumpBack]重新连接",
             "确认领取奖励",
             "领奖舰船"
-        ],
-        "post_wait_freezes": 500,
-        "rate_limit": 250
+        ]
     },
     "确认领取奖励": {
         "recognition": "TemplateMatch",
         "template": "通用/确认.png",
         "post_delay": 300,
+        "post_wait_freezes": 400,
+        "rate_limit": 250,
         "action": "Click",
         "next": [
             "[JumpBack]重新连接",
             "无动作结束"
-        ],
-        "post_wait_freezes": 400,
-        "rate_limit": 250
+        ]
     },
     "领奖舰船": {
         "action": "Click",
         "target": "领取奖励",
         "post_delay": 400,
+        "post_wait_freezes": 500,
         "next": [
             "[JumpBack]重新连接",
             "确认领取奖励",
             "无动作结束"
-        ],
-        "post_wait_freezes": 500
+        ]
     },
     "远程打击确认": {
         "recognition": {

@@ -13,6 +13,7 @@
             }
         },
         "post_wait_freezes": 500,
+        "rate_limit": 200,
         "next": [
             "500船检测",
             "[JumpBack]重新连接",
@@ -21,8 +22,7 @@
             "[JumpBack]领取奖励",
             "[JumpBack]退出",
             "无动作结束"
-        ],
-        "rate_limit": 200
+        ]
     },
     "回到关卡了2": {
         "recognition": {
@@ -44,6 +44,7 @@
             }
         },
         "post_wait_freezes": 500,
+        "rate_limit": 200,
         "next": [
             "500船检测",
             "[JumpBack]重新连接",
@@ -52,8 +53,7 @@
             "[JumpBack]领取奖励",
             "[JumpBack]退出",
             "无动作结束"
-        ],
-        "rate_limit": 200
+        ]
     },
     "战斗次数": {
         "post_wait_freezes": 0,
@@ -189,14 +189,14 @@
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 0,
+        "post_delay": 250,
+        "rate_limit": 200,
         "next": [
             "[JumpBack]重新连接",
             "确认进入关卡",
             "进入关卡"
-        ],
-        "post_wait_freezes": 0,
-        "post_delay": 250,
-        "rate_limit": 200
+        ]
     },
     "确认进入关卡": {
         "recognition": {
@@ -212,6 +212,7 @@
             }
         },
         "post_wait_freezes": 0,
+        "rate_limit": 200,
         "next": [
             "[JumpBack]战斗编队",
             "[JumpBack]点击预设编队",
@@ -228,8 +229,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "进入关卡"
-        },
-        "rate_limit": 200
+        }
     },
     "启用军阶buff": {
         "recognition": {
@@ -1386,6 +1386,8 @@
                 ]
             }
         },
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
         "next": [
             "节点1识别目标舰种1",
             "节点1识别目标舰种2",
@@ -1395,9 +1397,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_wait_freezes": 0,
-        "rate_limit": 200
+        }
     },
     "节点1远程打击": {
         "recognition": {
@@ -1732,6 +1732,8 @@
         },
         "timeout": 90000,
         "post_wait_freezes": 0,
+        "post_delay": 200,
+        "rate_limit": 350,
         "next": [
             "[JumpBack]重新连接",
             "[JumpBack]节点1识别阵型",
@@ -1742,9 +1744,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_delay": 200,
-        "rate_limit": 350
+        }
     },
     "节点1点击继续": {
         "recognition": {
@@ -1762,16 +1762,16 @@
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 0,
+        "post_delay": 100,
+        "rate_limit": 150,
         "next": [
             "[JumpBack]重新连接",
             "节点1再点继续"
         ],
         "focus": {
             "Node.Recognition.Succeeded": "节点1战斗结束"
-        },
-        "post_wait_freezes": 0,
-        "post_delay": 100,
-        "rate_limit": 150
+        }
     },
     "节点1再点继续": {
         "action": {
@@ -1915,7 +1915,6 @@
         "pre_delay": 0,
         "post_delay": 0,
         "rate_limit": 0,
-        "enabled": false,
         "next": [
             "节点2检测概率",
             "[JumpBack]点击确认"
@@ -1926,7 +1925,8 @@
         "timeout": 30000,
         "focus": {
             "Node.Recognition.Succeeded": "节点2尝试凹点位"
-        }
+        },
+        "enabled": false
     },
     "节点2检测概率": {
         "recognition": {
@@ -2095,6 +2095,8 @@
                 ]
             }
         },
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
         "next": [
             "节点2识别目标舰种1",
             "节点2识别目标舰种2",
@@ -2104,9 +2106,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_wait_freezes": 0,
-        "rate_limit": 200
+        }
     },
     "节点2远程打击": {
         "recognition": {
@@ -2440,6 +2440,8 @@
         },
         "timeout": 90000,
         "post_wait_freezes": 0,
+        "post_delay": 200,
+        "rate_limit": 350,
         "next": [
             "[JumpBack]重新连接",
             "[JumpBack]节点2识别阵型",
@@ -2450,9 +2452,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_delay": 200,
-        "rate_limit": 350
+        }
     },
     "节点2点击继续": {
         "recognition": {
@@ -2470,16 +2470,16 @@
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 0,
+        "post_delay": 100,
+        "rate_limit": 150,
         "next": [
             "[JumpBack]重新连接",
             "节点2再点继续"
         ],
         "focus": {
             "Node.Recognition.Succeeded": "节点2战斗结束"
-        },
-        "post_wait_freezes": 0,
-        "post_delay": 100,
-        "rate_limit": 150
+        }
     },
     "节点2再点继续": {
         "action": {
@@ -2552,7 +2552,6 @@
         "pre_delay": 0,
         "post_delay": 0,
         "rate_limit": 0,
-        "enabled": false,
         "next": [
             "节点3检测概率",
             "[JumpBack]点击确认"
@@ -2563,7 +2562,8 @@
         "timeout": 30000,
         "focus": {
             "Node.Recognition.Succeeded": "节点3尝试凹点位"
-        }
+        },
+        "enabled": false
     },
     "节点3检测概率": {
         "recognition": {
@@ -2732,6 +2732,8 @@
                 ]
             }
         },
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
         "next": [
             "节点3识别目标舰种1",
             "节点3识别目标舰种2",
@@ -2741,9 +2743,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_wait_freezes": 0,
-        "rate_limit": 200
+        }
     },
     "节点3远程打击": {
         "recognition": {
@@ -3077,6 +3077,8 @@
         },
         "timeout": 90000,
         "post_wait_freezes": 0,
+        "post_delay": 200,
+        "rate_limit": 350,
         "next": [
             "[JumpBack]重新连接",
             "[JumpBack]节点3识别阵型",
@@ -3087,9 +3089,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_delay": 200,
-        "rate_limit": 350
+        }
     },
     "节点3点击继续": {
         "recognition": {
@@ -3107,16 +3107,16 @@
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 0,
+        "post_delay": 100,
+        "rate_limit": 150,
         "next": [
             "[JumpBack]重新连接",
             "节点3再点继续"
         ],
         "focus": {
             "Node.Recognition.Succeeded": "节点3战斗结束"
-        },
-        "post_wait_freezes": 0,
-        "post_delay": 100,
-        "rate_limit": 150
+        }
     },
     "节点3再点继续": {
         "action": {
@@ -3189,7 +3189,6 @@
         "pre_delay": 0,
         "post_delay": 0,
         "rate_limit": 0,
-        "enabled": false,
         "next": [
             "节点4检测概率",
             "[JumpBack]点击确认"
@@ -3200,7 +3199,8 @@
         "timeout": 30000,
         "focus": {
             "Node.Recognition.Succeeded": "节点4尝试凹点位"
-        }
+        },
+        "enabled": false
     },
     "节点4检测概率": {
         "recognition": {
@@ -3369,6 +3369,8 @@
                 ]
             }
         },
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
         "next": [
             "节点4识别目标舰种1",
             "节点4识别目标舰种2",
@@ -3378,9 +3380,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_wait_freezes": 0,
-        "rate_limit": 200
+        }
     },
     "节点4远程打击": {
         "recognition": {
@@ -3714,6 +3714,8 @@
         },
         "timeout": 90000,
         "post_wait_freezes": 0,
+        "post_delay": 200,
+        "rate_limit": 350,
         "next": [
             "[JumpBack]重新连接",
             "[JumpBack]节点4识别阵型",
@@ -3724,9 +3726,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_delay": 200,
-        "rate_limit": 350
+        }
     },
     "节点4点击继续": {
         "recognition": {
@@ -3744,16 +3744,16 @@
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 0,
+        "post_delay": 100,
+        "rate_limit": 150,
         "next": [
             "[JumpBack]重新连接",
             "节点4再点继续"
         ],
         "focus": {
             "Node.Recognition.Succeeded": "节点4战斗结束"
-        },
-        "post_wait_freezes": 0,
-        "post_delay": 100,
-        "rate_limit": 150
+        }
     },
     "节点4再点继续": {
         "action": {
@@ -3826,7 +3826,6 @@
         "pre_delay": 0,
         "post_delay": 0,
         "rate_limit": 0,
-        "enabled": false,
         "next": [
             "节点5检测概率",
             "[JumpBack]点击确认"
@@ -3837,7 +3836,8 @@
         "timeout": 30000,
         "focus": {
             "Node.Recognition.Succeeded": "节点5尝试凹点位"
-        }
+        },
+        "enabled": false
     },
     "节点5检测概率": {
         "recognition": {
@@ -4006,6 +4006,8 @@
                 ]
             }
         },
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
         "next": [
             "节点5识别目标舰种1",
             "节点5识别目标舰种2",
@@ -4015,9 +4017,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_wait_freezes": 0,
-        "rate_limit": 200
+        }
     },
     "节点5远程打击": {
         "recognition": {
@@ -4350,6 +4350,8 @@
         },
         "timeout": 90000,
         "post_wait_freezes": 0,
+        "post_delay": 200,
+        "rate_limit": 350,
         "next": [
             "[JumpBack]重新连接",
             "[JumpBack]节点5识别阵型",
@@ -4359,9 +4361,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_delay": 200,
-        "rate_limit": 350
+        }
     },
     "节点5点击继续": {
         "recognition": {
@@ -4379,16 +4379,16 @@
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 0,
+        "post_delay": 100,
+        "rate_limit": 150,
         "next": [
             "[JumpBack]重新连接",
             "节点5再点继续"
         ],
         "focus": {
             "Node.Recognition.Succeeded": "节点5战斗结束"
-        },
-        "post_wait_freezes": 0,
-        "post_delay": 100,
-        "rate_limit": 150
+        }
     },
     "节点5再点继续": {
         "action": {
@@ -4497,6 +4497,8 @@
                 ]
             }
         },
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
         "next": [
             "节点6识别目标舰种1",
             "节点6识别目标舰种2",
@@ -4504,9 +4506,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_wait_freezes": 0,
-        "rate_limit": 200
+        }
     },
     "节点6识别目标舰种1": {
         "recognition": {
@@ -4561,6 +4561,8 @@
         },
         "timeout": 90000,
         "post_wait_freezes": 0,
+        "post_delay": 200,
+        "rate_limit": 350,
         "next": [
             "[JumpBack]重新连接",
             "[JumpBack]节点6识别阵型",
@@ -4570,9 +4572,7 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "{name}"
-        },
-        "post_delay": 200,
-        "rate_limit": 350
+        }
     },
     "节点6点击继续": {
         "recognition": {
@@ -4590,16 +4590,16 @@
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 0,
+        "post_delay": 100,
+        "rate_limit": 150,
         "next": [
             "[JumpBack]重新连接",
             "节点6再点继续"
         ],
         "focus": {
             "Node.Recognition.Succeeded": "节点6战斗结束"
-        },
-        "post_wait_freezes": 0,
-        "post_delay": 100,
-        "rate_limit": 150
+        }
     },
     "节点6再点继续": {
         "action": {

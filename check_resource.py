@@ -1,4 +1,5 @@
 import sys
+import argparse
 
 from typing import List
 from pathlib import Path
@@ -24,13 +25,12 @@ def check(dirs: List[Path]) -> bool:
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: python check_resource.py <directories...>")
-        sys.exit(1)
-
-    Tasker.set_stdout_level(LoggingLevelEnum.All)
-
-    dirs = [Path(arg) for arg in sys.argv[1:]]
+    parser = argparse.ArgumentParser(description='Validate MaaFramework resource bundles')
+    parser.add_argument('directories', nargs='+', type=Path)
+    parser.add_argument('--verbose', action='store_true')
+    args = parser.parse_args()
+    Tasker.set_stdout_level(LoggingLevelEnum.All if args.verbose else LoggingLevelEnum.Error)
+    dirs = args.directories
     if not check(dirs):
         sys.exit(1)
 

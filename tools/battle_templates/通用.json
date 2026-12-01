@@ -1,0 +1,859 @@
+{
+  "target": "assets/resource/pipeline/通用.json",
+  "order": [
+    "点击加速",
+    "任务出错",
+    "重新连接",
+    "退出",
+    "节点1阵型",
+    "节点1阵型锚点",
+    "节点1阵型锚点2",
+    "节点2阵型",
+    "节点2阵型锚点",
+    "节点2阵型锚点2",
+    "节点3阵型",
+    "节点3阵型锚点",
+    "节点3阵型锚点2",
+    "节点4阵型",
+    "节点4阵型锚点",
+    "节点4阵型锚点2",
+    "节点5阵型",
+    "节点5阵型锚点",
+    "节点5阵型锚点2",
+    "节点6阵型",
+    "节点6阵型锚点",
+    "节点6阵型锚点2",
+    "节点1识别阵型",
+    "节点2识别阵型",
+    "节点3识别阵型",
+    "节点4识别阵型",
+    "节点5识别阵型",
+    "节点6识别阵型",
+    "最终阵型",
+    "节点1追击",
+    "节点2追击",
+    "节点3追击",
+    "节点4追击",
+    "节点5追击",
+    "节点6追击",
+    "无动作结束",
+    "任务结束",
+    "点击确认",
+    "选择战况",
+    "随便选一个",
+    "领取奖励",
+    "确认领取奖励",
+    "领奖舰船",
+    "远程打击确认",
+    "处于战斗中",
+    "识别战斗优劣",
+    "通用OCR识别",
+    "大退检测",
+    "战斗SL",
+    "战斗SL记入次数",
+    "凹点位检测概率",
+    "500船检测",
+    "500船检测回港"
+  ],
+  "static": {
+    "点击加速": {
+      "recognition": "OCR",
+      "expected": [
+        "\\d+-\\d+"
+      ],
+      "roi": [
+        516,
+        7,
+        332,
+        64
+      ],
+      "action": "Click",
+      "on_error": [],
+      "pre_delay": 0,
+      "post_delay": 0,
+      "post_wait_freezes": 0,
+      "repeat": 3,
+      "repeat_delay": 120
+    },
+    "任务出错": {
+      "action": "StopTask",
+      "on_error": [],
+      "post_wait_freezes": 0,
+      "focus": {
+        "Node.Recognition.Succeeded": {
+          "content": "<span style=\"color: red;\">{name}</span>",
+          "display": [
+            "log",
+            "notification",
+            "modal"
+          ]
+        }
+      }
+    },
+    "重新连接": {
+      "recognition": "OCR",
+      "expected": "重试",
+      "roi": [
+        570,
+        385,
+        142,
+        48
+      ],
+      "action": "Click",
+      "focus": {
+        "Node.Recognition.Succeeded": {
+          "content": "<span style=\"color: red;\">网络断开</span>",
+          "display": [
+            "log",
+            "notification",
+            "toast"
+          ]
+        }
+      }
+    },
+    "退出": {
+      "recognition": "TemplateMatch",
+      "template": [
+        "通用/退出.png",
+        "通用/退出公告.png",
+        "战斗/活动退出.png",
+        "战斗/活动退出2.png"
+      ],
+      "green_mask": true,
+      "action": "Click",
+      "post_delay": 300,
+      "post_wait_freezes": 500,
+      "rate_limit": 250
+    },
+    "最终阵型": {
+      "recognition": {
+        "type": "OCR",
+        "param": {
+          "expected": [
+            "梯形"
+          ],
+          "roi": [
+            702,
+            99,
+            560,
+            612
+          ]
+        }
+      },
+      "action": {
+        "type": "Click"
+      },
+      "anchor": {
+        "节点1锚点阵型": "",
+        "节点2锚点阵型": "",
+        "节点3锚点阵型": "",
+        "节点4锚点阵型": "",
+        "节点5锚点阵型": "",
+        "节点6锚点阵型": "",
+        "最终阵型": ""
+      },
+      "enabled": false,
+      "post_wait_freezes": 0,
+      "focus": {
+        "Node.Recognition.Succeeded": "最终节点选择梯形阵"
+      }
+    },
+    "无动作结束": {
+      "post_wait_freezes": 0,
+      "on_error": []
+    },
+    "任务结束": {
+      "action": "StopTask",
+      "post_wait_freezes": 0,
+      "on_error": []
+    },
+    "点击确认": {
+      "recognition": "OCR",
+      "expected": "确认",
+      "roi": [
+        577,
+        389,
+        130,
+        39
+      ],
+      "action": "Click",
+      "post_wait_freezes": 0
+    },
+    "选择战况": {
+      "recognition": "OCR",
+      "expected": [
+        "选择战况",
+        "选择战況"
+      ],
+      "roi": [
+        556,
+        11,
+        174,
+        44
+      ],
+      "post_wait_freezes": 0,
+      "next": [
+        "随便选一个",
+        "无动作结束"
+      ]
+    },
+    "随便选一个": {
+      "recognition": "TemplateMatch",
+      "template": "战斗/选择战况.png",
+      "post_wait_freezes": 0,
+      "action": "Click"
+    },
+    "领取奖励": {
+      "recognition": "TemplateMatch",
+      "template": "通用/领取奖励.png",
+      "action": "Click",
+      "post_delay": 400,
+      "post_wait_freezes": 500,
+      "rate_limit": 250,
+      "next": [
+        "[JumpBack]重新连接",
+        "确认领取奖励",
+        "领奖舰船"
+      ]
+    },
+    "确认领取奖励": {
+      "recognition": "TemplateMatch",
+      "template": "通用/确认.png",
+      "post_delay": 300,
+      "post_wait_freezes": 400,
+      "rate_limit": 250,
+      "action": "Click",
+      "next": [
+        "[JumpBack]重新连接",
+        "无动作结束"
+      ]
+    },
+    "领奖舰船": {
+      "action": "Click",
+      "target": "领取奖励",
+      "post_delay": 400,
+      "post_wait_freezes": 500,
+      "next": [
+        "[JumpBack]重新连接",
+        "确认领取奖励",
+        "无动作结束"
+      ]
+    },
+    "远程打击确认": {
+      "recognition": {
+        "type": "OCR",
+        "param": {
+          "expected": "远程打击结果",
+          "roi": [
+            0,
+            0,
+            1280,
+            120
+          ]
+        }
+      },
+      "action": {
+        "type": "Click"
+      }
+    },
+    "处于战斗中": {
+      "recognition": {
+        "type": "OCR",
+        "param": {
+          "expected": [
+            "同航",
+            "反航",
+            "优势",
+            "劣势",
+            "纵阵",
+            "轮型",
+            "梯形",
+            "横阵"
+          ],
+          "roi": [
+            0,
+            0,
+            1280,
+            120
+          ]
+        }
+      },
+      "next": [
+        "识别战斗优劣",
+        "无动作结束"
+      ],
+      "post_wait_freezes": 0,
+      "post_delay": 0,
+      "rate_limit": 350
+    },
+    "识别战斗优劣": {
+      "recognition": "Custom",
+      "custom_recognition": "dynamic_ocr",
+      "custom_recognition_param": {
+        "base_node": "通用OCR识别",
+        "items": [
+          {
+            "key": "识别战斗优劣",
+            "roi": [
+              105,
+              23,
+              84,
+              33
+            ],
+            "return_text": "已进入战斗："
+          }
+        ]
+      },
+      "max_hit": 1
+    },
+    "通用OCR识别": {
+      "recognition": "OCR",
+      "expected": [],
+      "roi": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "大退检测": {
+      "recognition": {
+        "type": "OCR",
+        "param": {
+          "expected": [
+            "同航",
+            "反航",
+            "优势",
+            "劣势",
+            "纵阵",
+            "轮型",
+            "梯形",
+            "横阵"
+          ]
+        }
+      },
+      "action": {
+        "type": "StopApp",
+        "param": {
+          "package": "com.huanmeng.zhanjian2"
+        }
+      },
+      "post_wait_freezes": 0,
+      "post_delay": 1000,
+      "next": [
+        "开始唤醒"
+      ],
+      "focus": {
+        "Node.Recognition.Succeeded": {
+          "content": "<span style=\"color: red;\">退出游戏重开</span>",
+          "display": [
+            "log",
+            "toast"
+          ]
+        }
+      }
+    },
+    "战斗SL": {
+      "recognition": {
+        "type": "OCR",
+        "param": {
+          "expected": "撤退",
+          "roi": [
+            844,
+            627,
+            192,
+            87
+          ]
+        }
+      },
+      "action": {
+        "type": "Click"
+      },
+      "anchor": {
+        "节点1锚点阵型": "",
+        "节点2锚点阵型": "",
+        "节点3锚点阵型": "",
+        "节点4锚点阵型": "",
+        "节点5锚点阵型": "",
+        "节点6锚点阵型": "",
+        "最终阵型": ""
+      },
+      "next": [
+        "[JumpBack]重新连接",
+        "无限战斗捞船检测",
+        "无限战斗胖次检测",
+        "[JumpBack]战利品40检测",
+        "[JumpBack]战利品未满40检测",
+        "检查远征",
+        "开始导航"
+      ],
+      "on_error": [
+        "战斗SL",
+        "任务出错"
+      ]
+    },
+    "战斗SL记入次数": {
+      "recognition": {
+        "type": "OCR",
+        "param": {
+          "expected": "撤退",
+          "roi": [
+            844,
+            627,
+            192,
+            87
+          ]
+        }
+      },
+      "action": {
+        "type": "Click"
+      },
+      "anchor": {
+        "节点1锚点阵型": "",
+        "节点2锚点阵型": "",
+        "节点3锚点阵型": "",
+        "节点4锚点阵型": "",
+        "节点5锚点阵型": "",
+        "节点6锚点阵型": "",
+        "最终阵型": ""
+      },
+      "next": [
+        "[JumpBack]重新连接",
+        "回到关卡了",
+        "回到关卡了2"
+      ],
+      "on_error": [
+        "战斗SL记入次数",
+        "任务出错"
+      ]
+    },
+    "凹点位检测概率": {
+      "recognition": {
+        "type": "OCR",
+        "param": {
+          "expected": [
+            "概率"
+          ],
+          "roi": [
+            165,
+            399,
+            754,
+            68
+          ]
+        }
+      },
+      "post_wait_freezes": 0
+    },
+    "500船检测": {
+      "recognition": {
+        "type": "OCR",
+        "param": {
+          "expected": [
+            "今日已获得500",
+            "之后将无法获得掉落",
+            "也无法获得战利品"
+          ]
+        }
+      },
+      "next": [
+        "500船检测回港",
+        "[JumpBack]重新连接",
+        "[JumpBack]领取奖励",
+        "[JumpBack]活动退出",
+        "[JumpBack]退出",
+        "无动作结束"
+      ],
+      "enabled": false,
+      "focus": {
+        "Node.Recognition.Succeeded": {
+          "content": "<span style=\"color: red;\">已达500捞船上限</span>",
+          "display": [
+            "log",
+            "notification",
+            "toast"
+          ]
+        }
+      }
+    },
+    "500船检测回港": {
+      "recognition": {
+        "type": "TemplateMatch",
+        "param": {
+          "template": [
+            "战斗/回港.png",
+            "战斗/大破回港.png"
+          ]
+        }
+      },
+      "action": {
+        "type": "Click"
+      },
+      "next": [
+        "[JumpBack]重新连接",
+        "[JumpBack]领取奖励",
+        "[JumpBack]活动退出",
+        "[JumpBack]退出",
+        "无动作结束"
+      ],
+      "on_error": [
+        "500船检测回港",
+        "任务出错"
+      ]
+    }
+  },
+  "families": [
+    {
+      "name": "节点{index}阵型",
+      "template": {
+        "recognition": {
+          "type": "OCR",
+          "param": {
+            "expected": "横阵",
+            "roi": [
+              702,
+              99,
+              560,
+              612
+            ]
+          }
+        },
+        "action": {
+          "type": "Click"
+        },
+        "post_wait_freezes": 0,
+        "focus": {
+          "Node.Recognition.Succeeded": "节点{index}选择预设阵型"
+        }
+      },
+      "variants": [
+        {
+          "name": "节点1阵型",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2阵型",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3阵型",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4阵型",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5阵型",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6阵型",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "节点{index}阵型锚点",
+      "template": {
+        "recognition": {
+          "type": "OCR",
+          "param": {
+            "expected": "横阵",
+            "roi": [
+              702,
+              99,
+              560,
+              612
+            ]
+          }
+        },
+        "action": {
+          "type": "Click"
+        },
+        "anchor": {
+          "节点{index}锚点阵型": ""
+        },
+        "post_wait_freezes": 0,
+        "focus": {
+          "Node.Recognition.Succeeded": "节点{index}选择替换阵型"
+        }
+      },
+      "variants": [
+        {
+          "name": "节点1阵型锚点",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2阵型锚点",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3阵型锚点",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4阵型锚点",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5阵型锚点",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6阵型锚点",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "节点{index}阵型锚点2",
+      "template": {
+        "recognition": {
+          "type": "OCR",
+          "param": {
+            "expected": "横阵",
+            "roi": [
+              702,
+              99,
+              560,
+              612
+            ]
+          }
+        },
+        "action": {
+          "type": "Click"
+        },
+        "anchor": {
+          "节点{index}锚点阵型": ""
+        },
+        "post_wait_freezes": 0,
+        "focus": {
+          "Node.Recognition.Succeeded": "节点{index}选择替换阵型"
+        }
+      },
+      "variants": [
+        {
+          "name": "节点1阵型锚点2",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2阵型锚点2",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3阵型锚点2",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4阵型锚点2",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5阵型锚点2",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6阵型锚点2",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "节点{index}识别阵型",
+      "template": {
+        "recognition": {
+          "type": "OCR",
+          "param": {
+            "expected": [
+              "纵阵",
+              "轮型",
+              "梯形",
+              "横阵"
+            ],
+            "roi": [
+              702,
+              99,
+              560,
+              612
+            ]
+          }
+        },
+        "next": [
+          "[Anchor]最终阵型",
+          "[Anchor]节点{index}锚点阵型",
+          "节点{index}阵型",
+          "无动作结束"
+        ],
+        "post_wait_freezes": 0,
+        "post_delay": 150,
+        "rate_limit": 200
+      },
+      "variants": [
+        {
+          "name": "节点1识别阵型",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2识别阵型",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3识别阵型",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4识别阵型",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5识别阵型",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6识别阵型",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "节点{index}追击",
+      "template": {
+        "recognition": {
+          "type": "OCR",
+          "param": {
+            "expected": [
+              "追击"
+            ],
+            "roi": [
+              396,
+              446,
+              91,
+              44
+            ]
+          }
+        },
+        "action": {
+          "type": "Click"
+        },
+        "post_delay": 3000,
+        "post_wait_freezes": 0
+      },
+      "variants": [
+        {
+          "name": "节点1追击",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2追击",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3追击",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4追击",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5追击",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6追击",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    }
+  ]
+}

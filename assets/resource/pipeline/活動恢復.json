@@ -1,0 +1,142 @@
+{
+    "活动恢复不计次": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 250,
+        "anchor": {
+            "活动恢复目标": "进入关卡"
+        },
+        "timeout": 10000,
+        "next": [
+            "500船检测",
+            "[JumpBack]重新连接",
+            "活动恢复出击准备",
+            "活动恢复导航"
+        ],
+        "on_error": [
+            "活动恢复无法继续"
+        ]
+    },
+    "活动恢复计次": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 250,
+        "anchor": {
+            "活动恢复目标": "战斗次数"
+        },
+        "timeout": 10000,
+        "next": [
+            "500船检测",
+            "[JumpBack]重新连接",
+            "活动恢复出击准备",
+            "活动恢复导航"
+        ],
+        "on_error": [
+            "活动恢复无法继续"
+        ]
+    },
+    "活动恢复出击准备": {
+        "recognition": "OCR",
+        "expected": "出击准备",
+        "roi": [
+            980,
+            581,
+            254,
+            75
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 250,
+        "next": [
+            "活动恢复分流"
+        ]
+    },
+    "活动恢复分流": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 250,
+        "next": [
+            "500船检测",
+            "[JumpBack]重新连接",
+            "[Anchor]活动恢复目标",
+            "战斗次数",
+            "无动作结束"
+        ]
+    },
+    "活动恢复导航": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 250,
+        "enabled": false,
+        "next": [
+            "进入活动"
+        ]
+    },
+    "活动恢复无法继续": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 250,
+        "action": "StopTask",
+        "on_error": [],
+        "focus": {
+            "Node.Recognition.Succeeded": {
+                "content": "活动恢复失败：未找到出击准备页面，请配置自定义导航或手动返回活动关卡。",
+                "display": [
+                    "log",
+                    "notification"
+                ]
+            }
+        }
+    },
+    "活动恢复识别关卡": {
+        "recognition": "OCR",
+        "expected": "出击准备",
+        "roi": [
+            980,
+            581,
+            254,
+            75
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 250,
+        "next": [
+            "活动恢复不计次"
+        ]
+    },
+    "活动恢复识别主界面": {
+        "recognition": "OCR",
+        "expected": "出征",
+        "roi": [
+            1198,
+            661,
+            71,
+            38
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 250,
+        "next": [
+            "活动恢复不计次"
+        ]
+    },
+    "活动恢复识别登录": {
+        "recognition": "TemplateMatch",
+        "template": "通用/进入游戏.png",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 250,
+        "next": [
+            "开始唤醒"
+        ]
+    }
+}

@@ -496,7 +496,10 @@
             }
         },
         "action": {
-            "type": "Click"
+            "type": "Custom",
+            "param": {
+                "custom_action": "apply_ship_selection"
+            }
         },
         "next": [
             "[JumpBack]重新连接",
@@ -762,7 +765,10 @@
             }
         },
         "action": {
-            "type": "Click"
+            "type": "Custom",
+            "param": {
+                "custom_action": "apply_ship_selection"
+            }
         },
         "post_delay": 500,
         "next": [
@@ -900,5 +906,19 @@
             "[JumpBack]重新连接",
             "强化任务结束"
         ]
+    },
+    "强化识别失败": {
+        "action": "StopTask",
+        "post_wait_freezes": 0,
+        "on_error": [],
+        "focus": {
+            "Node.Recognition.Succeeded": {
+                "content": "强化识别连续失败，已停止，请检查当前画面。未将识别失败当作素材耗尽或强化完成。",
+                "display": [
+                    "log",
+                    "notification"
+                ]
+            }
+        }
     }
 }

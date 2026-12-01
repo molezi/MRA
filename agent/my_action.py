@@ -1,178 +1,128 @@
 # -*- coding: utf-8 -*-
-import json
 from maa.agent.agent_server import AgentServer
 from maa.custom_action import CustomAction
-from maa.context import Context
+import json
+
 import enhance_state as st
+from enhance_policy import detail_from, material_decision, result_decision
 from logger import logger
-def 取识别detail(reco) -> dict:
-    """把自定义识别的 best_result.detail 统一解析成 dict，兼容多层 JSON 字符串。"""
-    if not reco or not reco.hit or reco.best_result is None:
-        return {}
-    d = reco.best_result.detail
-    for _ in range(3):
-        if isinstance(d, dict):
-            return d
-        if isinstance(d, str) and d:
-            d = json.loads(d)
-        else:
-            break
-    return d if isinstance(d, dict) else {}
-# ========== 动作0：任务开始时重置记忆 ==========
-@AgentServer.custom_action("reset_enhance_state")
+
+
+def fail_unknown(context, argv):
+    logger.error('强化识别连续失败，已停止；没有把未知状态当作素材耗尽或强化完成')
+    return context.override_next(argv.node_name, ['强化识别失败'])
+
+
+@AgentServer.custom_action('reset_enhance_state')
 class ResetEnhanceState(CustomAction):
-    def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        st.重置()
+    def run(self, context, argv):
+        st.reset(argv.task_detail.task_id)
+        st.清空共享数据()
         return True
-# ========== 动作1：读素材数值后做决定 ==========
-@AgentServer.custom_action("judge_material")
+
+
+@AgentServer.custom_action('apply_ship_selection')
+class ApplyShipSelection(CustomAction):
+    def run(self, context, argv):
+        value = detail_from(argv.reco_detail)
+        if value.get('status') == 'none':
+            return context.override_next(argv.node_name, ['升级任务结束' if value.get('upgrade') else '返回选船界面3'])
+        if value.get('status') != 'selected':
+            return fail_unknown(context, argv)
+        box = value['box']
+        if not context.tasker.controller.post_click(box[0]+box[2]//2, box[1]+box[3]//2).wait().succeeded:
+            return False
+        state = st.get(argv.task_detail.task_id)
+        state.ship_name, state.attributes = value['name'], value['attributes']
+        target = '点击升级技能' if value.get('upgrade') else '点击添加素材'
+        return context.override_next(argv.node_name, ['[JumpBack]重新连接',target])
+
+
+@AgentServer.custom_action('judge_material')
 class JudgeMaterial(CustomAction):
-    def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        数值 = 取识别detail(getattr(argv, "reco_detail", None))
-        if not 数值:
-            reco = context.run_recognition(
-                "读素材数值并判断",
-                context.tasker.controller.cached_image,
-            )
-            数值 = 取识别detail(reco)
-        # 强化前：能强化但自动选择后数值=0 → 该属性素材耗尽（只播报新增的）
-        新耗尽 = [
-            a for a in st.当前船可强化属性
-            if 数值.get(a, 0) == 0 and a not in st.已耗尽属性
-        ]
-        st.已耗尽属性.update(新耗尽)
-        for 属性名 in 新耗尽:
-            logger.info(f"{属性名}属性素材已耗尽")
-        if set(st.属性列表) <= st.已耗尽属性:
-            context.override_next(argv.node_name, ["返回选船界面3"])
-            return True
-        这船还能强化 = any(
-            a not in st.已耗尽属性 and 数值.get(a, 0) > 0
-            for a in st.当前船可强化属性
-        )
-        if 这船还能强化:
-            context.override_next(argv.node_name, ["点确定进强化确认"])
-        else:
-            context.override_next(argv.node_name, ["返回选船界面2"])
-        return True
-# ========== 动作2：读强化确认结果后做决定 + 日志播报 ==========
-@AgentServer.custom_action("judge_enhance_result")
+    def run(self, context, argv):
+        state = st.get(argv.task_detail.task_id)
+        decision = material_decision(state, detail_from(argv.reco_detail))
+        if decision == 'unknown':
+            return fail_unknown(context,argv)
+        target = '点确定进强化确认' if decision == 'enhance' else '返回选船界面2'
+        if set(st.属性列表) <= state.depleted:
+            target = '返回选船界面3'
+        return context.override_next(argv.node_name, ['[JumpBack]重新连接',target])
+
+
+@AgentServer.custom_action('judge_enhance_result')
 class JudgeEnhanceResult(CustomAction):
-    def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        结果 = 取识别detail(getattr(argv, "reco_detail", None))
-        if not 结果:
-            reco = context.run_recognition(
-                "读强化结果并判断",
-                context.tasker.controller.cached_image,
-            )
-            结果 = 取识别detail(reco)
-        # 能强化但强化后仍非 MAX（含 OCR 漏读）→ 该素材不足以顶满，判定耗尽
-        未满属性 = [a for a in st.当前船可强化属性 if 结果.get(a) != "MAX"]
-        新耗尽 = [a for a in 未满属性 if a not in st.已耗尽属性]
-        st.已耗尽属性.update(未满属性)
-        for 属性名 in 新耗尽:
-            logger.info(f"{属性名}属性素材已耗尽")
-        强化满 = bool(st.当前船可强化属性) and not 未满属性
-        提示 = f"{st.当前船名}：{'可强化属性已强化满' if 强化满 else '可强化属性未强化满'}"
-        logger.info(提示)
-        return True
-# ========== 动作3：技能升级完成后的日志播报（含技能等级） ==========
-@AgentServer.custom_action("report_upgrade_done")
+    def run(self, context, argv):
+        state = st.get(argv.task_detail.task_id)
+        decision = result_decision(state, detail_from(argv.reco_detail))
+        if decision == 'unknown':
+            return fail_unknown(context,argv)
+        logger.info(f'{state.ship_name}: 强化材料预览 {decision}')
+        return context.override_next(argv.node_name,['[JumpBack]重新连接','点强化按钮'])
+
+
+@AgentServer.custom_action('report_upgrade_done')
 class ReportUpgradeDone(CustomAction):
-    def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        detail = 取识别detail(getattr(argv, "reco_detail", None))
-        if not detail:
-            reco = context.run_recognition(
-                "技能升级完成播报",
-                context.tasker.controller.cached_image,
-            )
-            detail = 取识别detail(reco)
-        等级 = detail.get("技能等级", "未识别")
-        logger.info(f"{st.当前船名}：技能升级完成（当前等级 {等级}）")
+    def run(self, context, argv):
+        level = detail_from(argv.reco_detail).get('技能等级')
+        if not level:
+            return fail_unknown(context,argv)
+        state = st.get(argv.task_detail.task_id)
+        logger.info(f'{state.ship_name}: 技能升级完成（当前等级 {level}）')
         return True
-# ========== 动作4：重置hit次数 ==========
-@AgentServer.custom_action("clear_node_hit")
+
+
+def action_param(argv):
+    """custom_action_param arrives as a JSON string; tolerate empty or malformed input."""
+    value = getattr(argv, 'custom_action_param', None)
+    if isinstance(value, dict):
+        return value
+    try:
+        value = json.loads(value) if value else {}
+    except (TypeError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+@AgentServer.custom_action('clear_node_hit')
 class ClearNodeHit(CustomAction):
-    def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        # 1. 读取 custom_action_param（JSON 字符串）
-        param_str = argv.custom_action_param
-        
-        # 2. 解析为字典；若为空则视为空字典
-        if param_str:
-            try:
-                param = json.loads(param_str)
-            except json.JSONDecodeError:
-                return True
-        else:
-            param = {}
-        
-        target_node = param.get("target_node")
-        if not target_node:
-            return True
-        
-        # 3. 重置 hit 计数
-        success = context.clear_hit_count(target_node)
-        
+    """Reset a node's hit count so max_hit nodes (e.g. 识别战斗优劣) fire again next battle."""
+    def run(self, context, argv):
+        target = action_param(argv).get('target_node')
+        if target:
+            context.clear_hit_count(target)
         return True
-# ========== 动作5：累加 dynamic_ocr 识别到的数值并输出到 UI ==========
-@AgentServer.custom_action("accumulate_value")
+
+
+@AgentServer.custom_action('accumulate_value')
 class AccumulateValue(CustomAction):
+    """Accumulate dynamic_ocr values from reco_node and report them.
+
+    custom_action_param: {"reco_node": "...", "mode": "each"|"sum", "reset": false,
+                          "prefix": "累计", "only_keys": [...]}
     """
-    读取指定识别节点的 detail.values，按需过滤后累加，输出到 UI。
-
-    custom_action_param:
-    {
-        "reco_node": "读掉落物",         # 必填，要调用的识别节点名（该节点用 dynamic_ocr）
-        "mode": "each",                  # "each" 每个 key 单独累加；"sum" 所有 key 相加成一个总和
-        "reset": false,                  # true 时先清零再累加
-        "prefix": "累计",                # 输出前缀
-        "only_keys": ["A_数量", "C_数量"] # 可选，只累加这些 key（精确匹配）；不传则累加全部
-    }
-    """
-
-    def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
-        param = argv.param or {}
-        reco_node = param.get("reco_node")
-        mode = param.get("mode", "each")
-        reset = param.get("reset", False)
-        prefix = param.get("prefix", "累计")
-        only_keys = param.get("only_keys")
-
+    def run(self, context, argv):
+        param = action_param(argv)
+        reco_node = param.get('reco_node')
+        prefix = param.get('prefix', '累计')
         if not reco_node:
             logger.error("[AccumulateValue] 请在 custom_action_param 中指定 'reco_node'")
             return True
-
-        if reset:
+        if param.get('reset', False):
             st.重置累加()
-            logger.info(f"{prefix}：已清零")
-
-        reco = context.run_recognition(
-            reco_node,
-            context.tasker.controller.cached_image,
-        )
-        detail = 取识别detail(reco)
-        values = detail.get("values", {}) if isinstance(detail, dict) else {}
-
-        if not values:
-            logger.warning(f"{prefix}：本次没有可累加的数值（节点 {reco_node}）")
-            return True
-
-        # 按 key 名精确过滤
+            logger.info(f'{prefix}：已清零')
+        reco = context.run_recognition(reco_node, context.tasker.controller.cached_image)
+        values = detail_from(reco).get('values', {})
+        only_keys = param.get('only_keys')
         if only_keys:
-            允许 = set(only_keys)
-            values = {k: v for k, v in values.items() if k in 允许}
-
+            values = {k: v for k, v in values.items() if k in set(only_keys)}
         if not values:
-            logger.warning(f"{prefix}：没有匹配的数值")
+            logger.warning(f'{prefix}：本次没有可累加的数值（节点 {reco_node}）')
             return True
-
-        if mode == "sum":
-            total = sum(values.values())
-            st.累加("总和", total)
-            logger.info(f"{prefix}总和：{st.累加值['总和']}")
+        if param.get('mode', 'each') == 'sum':
+            logger.info(f"{prefix}总和：{st.累加('总和', sum(values.values()))}")
         else:
-            for key, val in values.items():
-                st.累加(key, val)
-                logger.info(f"{prefix} {key}：{st.累加值[key]}")
-
+            for key, value in values.items():
+                logger.info(f'{prefix} {key}：{st.累加(key, value)}')
         return True

@@ -11,6 +11,8 @@ on:
       - "assets/**"
       - "agent/**"
       - "**.py"
+      - "project_config.json"
+      - "agent/requirements.txt"
   pull_request:
     branches:
       - "**"
@@ -19,6 +21,8 @@ on:
       - "assets/**"
       - "agent/**"
       - "**.py"
+      - "project_config.json"
+      - "agent/requirements.txt"
   workflow_dispatch:
 
 permissions:
@@ -33,6 +37,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Read project versions
+        id: versions
+        run: python tools/project.py >> "$GITHUB_OUTPUT"
       - id: set_tag
         run: |
           is_release=${{ startsWith(github.ref, 'refs/tags/v') }}
@@ -57,6 +64,9 @@ jobs:
           echo is_release=$is_release | tee -a $GITHUB_OUTPUT
           echo is_prerelease=$is_prerelease | tee -a $GITHUB_OUTPUT
     outputs:
+      maafw: ${{ steps.versions.outputs.maafw }}
+      mfa: ${{ steps.versions.outputs.mfa }}
+      mxu: ${{ steps.versions.outputs.mxu }}
       tag: ${{ steps.set_tag.outputs.tag }}
       is_release: ${{ steps.set_tag.outputs.is_release }}
       is_prerelease: ${{ steps.set_tag.outputs.is_prerelease }}
@@ -65,6 +75,7 @@ jobs:
     needs: meta
     # 按平台使用原生 runner：install_python.py 下载“当前运行平台”的 Python，
     # 必须在目标平台上执行才能得到该平台可用的内嵌解释器。
+    # Android 端不再由本 workflow 交叉打包，改用 MaaFwApp（见 android.yml）。
     runs-on: ${{ matrix.runs-on }}
     env:
       PYTHONUTF8: "1"
@@ -107,7 +118,7 @@ jobs:
         with:
           repository: MaaXYZ/MaaFramework
           fileName: "MAA-${{ matrix.os }}-${{ matrix.arch }}*"
-          tag: 'v5.16.1'
+          tag: v${{ needs.meta.outputs.maafw }}
           out-file-path: "deps"
           extract: true
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -118,7 +129,7 @@ jobs:
         with:
           repository: MaaXYZ/MFAAvalonia
           fileName: "MFAAvalonia-*-${{ (matrix.os == 'win' && 'win') || (matrix.os == 'macos' && 'osx') || (matrix.os == 'linux' && 'linux') }}-${{ (matrix.arch == 'x86_64' && 'x64') || (matrix.arch == 'aarch64' && 'arm64') }}*"
-          tag: 'v2.16.6'
+          tag: ${{ needs.meta.outputs.mfa }}
           out-file-path: "MFA"
           extract: true
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -140,7 +151,7 @@ jobs:
         with:
           repository: MistEO/MXU
           fileName: "MXU-${{ matrix.os }}-${{ matrix.arch }}*"
-          tag: 'v2.11.2'
+          tag: ${{ needs.meta.outputs.mxu }}
           out-file-path: "MXU"
           extract: true
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -167,47 +178,25 @@ jobs:
           fi
           "$PY" -m pip install --no-warn-script-location -r ./agent/requirements.txt
 
-      - name: Install main version (MFAA)
+      - name: Package all desktop distributions
         shell: bash
         run: |
-          python ./tools/install.py ${{ needs.meta.outputs.tag }} ${{ matrix.os }} ${{ matrix.arch }}
-          if [[ -d "MFA" ]]; then
-            mkdir -p install
-            # rsync 在 Windows runner 的 Git Bash 里不存在，用 cp 代替
-            cp -rn MFA/. install/ 2>/dev/null || cp -r MFA/. install/
-            if [[ "${{ matrix.os }}" == "win" ]]; then
-              if [ -f "install/MFAAvalonia.exe" ]; then mv install/MFAAvalonia.exe install/MRA.exe; fi
-            elif [[ "${{ matrix.os }}" == "macos" ]]; then
-              if [ -f "install/MFAAvalonia" ]; then mv install/MFAAvalonia install/MRA; elif [ -d "install/MFAAvalonia.app" ]; then mv install/MFAAvalonia.app install/MRA.app; fi
-            elif [[ "${{ matrix.os }}" == "linux" ]]; then
-              if [ -f "install/MFAAvalonia" ]; then mv install/MFAAvalonia install/MRA; fi
-            fi
-            if [ -f "logo.ico" ]; then cp logo.ico install/logo.ico; fi
-            if [ -d "docs/zh_cn" ]; then mkdir -p install/docs; cp -r docs/zh_cn/. install/docs/; fi
+          python tools/install.py "${{ needs.meta.outputs.tag }}" "${{ matrix.os }}" "${{ matrix.arch }}"
+          python tools/install_cli.py "${{ needs.meta.outputs.tag }}" "${{ matrix.os }}" "${{ matrix.arch }}"
+          if [[ "${{ matrix.os }}" != "linux" || "${{ matrix.arch }}" == "x86_64" ]]; then
+            python tools/install_mxu.py "${{ needs.meta.outputs.tag }}" "${{ matrix.os }}" "${{ matrix.arch }}"
           fi
 
-      - name: Install CLI version
+      - name: Verify packaged Agent and resources
+        timeout-minutes: 8
         shell: bash
         run: |
-          python ./tools/install_cli.py ${{ needs.meta.outputs.tag }} ${{ matrix.os }} ${{ matrix.arch }}
-          if [ -d "docs/zh_cn" ]; then mkdir -p install-cli/docs; cp -r docs/zh_cn/. install-cli/docs/; fi
-          if [ -f "logo.ico" ]; then cp logo.ico install-cli/logo.ico; fi
-
-      - name: Install MXU version
-        if: matrix.os != 'linux' || matrix.arch == 'x86_64'
-        shell: bash
-        run: |
-          python ./tools/install_mxu.py ${{ needs.meta.outputs.tag }} ${{ matrix.os }} ${{ matrix.arch }}
-          if [ -d "MXU" ]; then
-            mkdir -p install-mxu
-            if [[ "${{ matrix.os }}" == "win" ]]; then
-              if [ -f "MXU/mxu.exe" ]; then cp MXU/mxu.exe install-mxu/MRA.exe; fi
-            else
-              if [ -f "MXU/mxu" ]; then cp MXU/mxu install-mxu/MRA; chmod +x install-mxu/MRA; fi
-            fi
-            if [ -f "logo.ico" ]; then cp logo.ico install-mxu/logo.ico; fi
-            if [ -d "docs/zh_cn" ]; then mkdir -p install-mxu/docs; cp -r docs/zh_cn/. install-mxu/docs/; fi
+          if [[ "${{ matrix.os }}" == "win" ]]; then
+            PY="./install/python/python.exe"
+          else
+            PY="./install/python/bin/python3"
           fi
+          MRA_SMOKE_PACKAGE="$PWD/install" "$PY" tests/integration/agent_smoke.py
 
       - uses: actions/upload-artifact@v4
         with:

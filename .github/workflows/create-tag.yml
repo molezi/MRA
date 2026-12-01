@@ -14,6 +14,8 @@ permissions:
 jobs:
   create-tag:
     runs-on: ubuntu-latest
+    env:
+      TAG_NAME: ${{ inputs.tag_name }}
     steps:
       # 关键修改：使用 PAT 来 checkout，后续的 push 才能生效
       - name: Checkout repository
@@ -24,16 +26,17 @@ jobs:
 
       - name: Validate tag format
         run: |
-          TAG="${{ github.event.inputs.tag_name }}"
-          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+.*$ ]]; then
+          TAG="$TAG_NAME"
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?(\+[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]; then
             echo "❌ Tag must start with 'v' and contain at least three numbers (e.g., v1.2.3)"
             exit 1
           fi
+          git check-ref-format "refs/tags/$TAG"
           echo "✅ Tag format is valid."
 
       - name: Check if tag already exists
         run: |
-          TAG="${{ github.event.inputs.tag_name }}"
+          TAG="$TAG_NAME"
           if git rev-parse "$TAG" >/dev/null 2>&1; then
             echo "❌ Tag $TAG already exists locally."
             exit 1
@@ -46,7 +49,7 @@ jobs:
 
       - name: Create and push tag using PAT
         run: |
-          TAG="${{ github.event.inputs.tag_name }}"
+          TAG="$TAG_NAME"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git tag "$TAG"

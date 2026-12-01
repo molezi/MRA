@@ -24,6 +24,38 @@
                 {
                     "name": "常规活动",
                     "pipeline_override": {
+                        "点击加速": {
+                            "expected": [
+                                "满足.*条件",
+                                "遭遇[敌敵]方[舰艦][队隊]",
+                                "[预預][测測].*索[敌敵].*成功率",
+                                "^索[敌敵](中|[开開]始|成功|失[败敗])?[！!… .]*$"
+                            ],
+                            "roi": [
+                                150,
+                                220,
+                                1130,
+                                480
+                            ],
+                            "target": [
+                                620,
+                                30,
+                                40,
+                                20
+                            ],
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "rate_limit": 150,
+                            "next": [
+                                "活动加速结束检测",
+                                "点击加速",
+                                "无动作结束"
+                            ],
+                            "repeat": 3,
+                            "repeat_delay": 100,
+                            "repeat_wait_freezes": 0
+                        },
                         "回到关卡了": {
                             "expected": "出击准备",
                             "roi": [
@@ -59,7 +91,637 @@
                             "on_error": [
                                 "进入关卡",
                                 "任务出错"
+                            ],
+                            "anchor": {
+                                "活动恢复目标": ""
+                            }
+                        },
+                        "节点1索敌成功": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点1战斗开始": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
                             ]
+                        },
+                        "节点1识别阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点1阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点1阵型锚点": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点1阵型锚点2": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点1点击继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        },
+                        "节点1再点继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ],
+                            "repeat": 3,
+                            "repeat_delay": 100,
+                            "repeat_wait_freezes": 0
+                        },
+                        "进入战斗节点1": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "rate_limit": 150,
+                            "next": [
+                                "节点1索敌成功",
+                                "[JumpBack]重新连接",
+                                "[JumpBack]点击确认",
+                                "[JumpBack]点击加速",
+                                "[JumpBack]选择战况",
+                                "活动节点1战斗接管"
+                            ],
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
+                            ]
+                        },
+                        "节点2索敌成功": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点2战斗开始": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
+                            ]
+                        },
+                        "节点2识别阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点2阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点2阵型锚点": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点2阵型锚点2": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点2点击继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        },
+                        "节点2再点继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ],
+                            "repeat": 3,
+                            "repeat_delay": 100,
+                            "repeat_wait_freezes": 0
+                        },
+                        "进入战斗节点2": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "rate_limit": 150,
+                            "next": [
+                                "节点2索敌成功",
+                                "[JumpBack]重新连接",
+                                "[JumpBack]点击确认",
+                                "[JumpBack]点击加速",
+                                "[JumpBack]选择战况",
+                                "活动节点2战斗接管",
+                                "回到关卡了",
+                                "回到关卡了2"
+                            ],
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
+                            ]
+                        },
+                        "节点3索敌成功": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点3战斗开始": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
+                            ]
+                        },
+                        "节点3识别阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点3阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点3阵型锚点": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点3阵型锚点2": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点3点击继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        },
+                        "节点3再点继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ],
+                            "repeat": 3,
+                            "repeat_delay": 100,
+                            "repeat_wait_freezes": 0
+                        },
+                        "进入战斗节点3": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "rate_limit": 150,
+                            "next": [
+                                "节点3索敌成功",
+                                "[JumpBack]重新连接",
+                                "[JumpBack]点击确认",
+                                "[JumpBack]点击加速",
+                                "[JumpBack]选择战况",
+                                "活动节点3战斗接管",
+                                "回到关卡了",
+                                "回到关卡了2"
+                            ],
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
+                            ]
+                        },
+                        "节点4索敌成功": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点4战斗开始": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
+                            ]
+                        },
+                        "节点4识别阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点4阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点4阵型锚点": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点4阵型锚点2": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点4点击继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        },
+                        "节点4再点继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ],
+                            "repeat": 3,
+                            "repeat_delay": 100,
+                            "repeat_wait_freezes": 0
+                        },
+                        "进入战斗节点4": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "rate_limit": 150,
+                            "next": [
+                                "节点4索敌成功",
+                                "[JumpBack]重新连接",
+                                "[JumpBack]点击确认",
+                                "[JumpBack]点击加速",
+                                "[JumpBack]选择战况",
+                                "活动节点4战斗接管",
+                                "回到关卡了",
+                                "回到关卡了2"
+                            ],
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
+                            ]
+                        },
+                        "节点5索敌成功": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点5战斗开始": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
+                            ]
+                        },
+                        "节点5识别阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点5阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点5阵型锚点": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点5阵型锚点2": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点5点击继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        },
+                        "节点5再点继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ],
+                            "repeat": 3,
+                            "repeat_delay": 100,
+                            "repeat_wait_freezes": 0
+                        },
+                        "进入战斗节点5": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "rate_limit": 150,
+                            "next": [
+                                "节点5索敌成功",
+                                "[JumpBack]重新连接",
+                                "[JumpBack]点击确认",
+                                "[JumpBack]点击加速",
+                                "[JumpBack]选择战况",
+                                "活动节点5战斗接管",
+                                "回到关卡了",
+                                "回到关卡了2"
+                            ],
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
+                            ]
+                        },
+                        "节点6索敌成功": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点6战斗开始": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
+                            ]
+                        },
+                        "节点6识别阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点6阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点6阵型锚点": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点6阵型锚点2": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "节点6点击继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ]
+                        },
+                        "节点6再点继续": {
+                            "pre_delay": 0,
+                            "post_delay": 50,
+                            "post_wait_freezes": 0,
+                            "target": [
+                                1208,
+                                140,
+                                24,
+                                160
+                            ],
+                            "target_offset": [
+                                0,
+                                0,
+                                0,
+                                0
+                            ],
+                            "repeat": 3,
+                            "repeat_delay": 100,
+                            "repeat_wait_freezes": 0
+                        },
+                        "进入战斗节点6": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0,
+                            "rate_limit": 150,
+                            "next": [
+                                "节点6索敌成功",
+                                "[JumpBack]重新连接",
+                                "[JumpBack]点击确认",
+                                "[JumpBack]点击加速",
+                                "[JumpBack]选择战况",
+                                "活动节点6战斗接管",
+                                "回到关卡了",
+                                "回到关卡了2"
+                            ],
+                            "on_error": [
+                                "活动恢复识别关卡",
+                                "活动恢复识别主界面",
+                                "活动恢复识别登录",
+                                "任务出错"
+                            ]
+                        },
+                        "最终阵型": {
+                            "pre_delay": 0,
+                            "post_delay": 0,
+                            "post_wait_freezes": 0
+                        },
+                        "处于战斗中": {
+                            "pre_delay": 0,
+                            "post_delay": 250,
+                            "post_wait_freezes": 0
+                        },
+                        "战斗SL": {
+                            "next": [
+                                "500船检测",
+                                "[JumpBack]重新连接",
+                                "活动恢复不计次"
+                            ]
+                        },
+                        "战斗SL记入次数": {
+                            "next": [
+                                "500船检测",
+                                "[JumpBack]重新连接",
+                                "活动恢复计次"
+                            ]
+                        },
+                        "战斗大破回港": {
+                            "next": [
+                                "500船检测",
+                                "[JumpBack]重新连接",
+                                "活动恢复计次"
+                            ]
+                        },
+                        "战斗回港": {
+                            "next": [
+                                "500船检测",
+                                "[JumpBack]重新连接",
+                                "活动恢复计次"
+                            ]
+                        },
+                        "结束开始唤醒": {
+                            "next": [
+                                "活动恢复不计次"
+                            ]
+                        },
+                        "开始导航": {
+                            "next": [
+                                "活动恢复不计次"
+                            ]
+                        },
+                        "活动不导航": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "活动恢复分流"
+                            ],
+                            "post_wait_freezes": 0
+                        },
+                        "活动导航": {
+                            "timeout": 60000,
+                            "rate_limit": 250
                         }
                     },
                     "option": [
@@ -122,10 +784,7 @@
                     "pipeline_override": {
                         "拆船结束退出": {
                             "next": [
-                                "[JumpBack]重新连接",
-                                "[JumpBack]领取奖励",
-                                "[JumpBack]退出",
-                                "活动未启用导航"
+                                "活动恢复不计次"
                             ]
                         },
                         "活动未启用导航": {
@@ -133,6 +792,9 @@
                         },
                         "活动未检测到出击准备按钮": {
                             "enabled": true
+                        },
+                        "活动恢复导航": {
+                            "enabled": false
                         }
                     }
                 },
@@ -150,13 +812,13 @@
                         },
                         "拆船结束退出": {
                             "next": [
-                                "[JumpBack]重新连接",
-                                "[JumpBack]领取奖励",
-                                "活动入口导航",
-                                "[JumpBack]退出"
+                                "活动恢复不计次"
                             ]
                         },
                         "关卡入口导航": {
+                            "enabled": true
+                        },
+                        "活动恢复导航": {
                             "enabled": true
                         }
                     },

@@ -1775,9 +1775,9 @@
             560,
             612
         ],
+        "post_wait_freezes": 0,
         "action": "Click",
         "timeout": 120000,
-        "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
             "决战点击继续2",
@@ -2240,9 +2240,9 @@
             560,
             612
         ],
+        "post_wait_freezes": 0,
         "action": "Click",
         "timeout": 120000,
-        "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
             "决战点击继续BOSS",
@@ -2263,9 +2263,9 @@
             560,
             612
         ],
+        "post_wait_freezes": 0,
         "action": "Click",
         "timeout": 120000,
-        "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
             "决战点击继续BOSS2",
@@ -3051,9 +3051,9 @@
             560,
             612
         ],
+        "post_wait_freezes": 0,
         "action": "Click",
         "timeout": 120000,
-        "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
             "决战点击继续BOSS3",
@@ -3630,9 +3630,9 @@
             560,
             612
         ],
+        "post_wait_freezes": 0,
         "action": "Click",
         "timeout": 120000,
-        "post_wait_freezes": 0,
         "next": [
             "[JumpBack]重新连接",
             "决战点击继续BOSS4",

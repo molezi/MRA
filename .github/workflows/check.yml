@@ -8,6 +8,10 @@ on:
       - ".github/workflows/check.yml"
       - "assets/**"
       - "**.py"
+      - "project_config.json"
+      - "agent/requirements.txt"
+      - "tests/**"
+      - "tools/battle_templates/**"
   pull_request:
     branches:
       - "**"
@@ -15,10 +19,28 @@ on:
       - ".github/workflows/check.yml"
       - "assets/**"
       - "**.py"
+      - "project_config.json"
+      - "agent/requirements.txt"
+      - "tests/**"
+      - "tools/battle_templates/**"
   workflow_dispatch:
 
 jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.versions.outputs.check_versions }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: versions
+        run: python tools/project.py >> "$GITHUB_OUTPUT"
+
   resource:
+    needs: versions
+    strategy:
+      fail-fast: false
+      matrix:
+        maafw: ${{ fromJSON(needs.versions.outputs.matrix) }}
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,8 +51,21 @@ jobs:
       - name: Install maafw
         run: |
             python -m pip install --upgrade pip
-            python -m pip install --upgrade maafw --pre
+            python -m pip install "MaaFw==${{ matrix.maafw }}"
 
       - name: Check Resource
         run: |
             python ./check_resource.py ./assets/resource/
+
+      - name: Check references, presets and generated pipelines
+        run: python tools/validate_project.py
+
+      - name: Reject private files and personal paths
+        run: python tools/check_privacy.py --history
+
+      - name: Check battle and pursuit policies
+        run: python -m unittest discover -s tests -v
+
+      - name: Native core and Agent integration
+        timeout-minutes: 5
+        run: python tests/integration/agent_smoke.py

@@ -18,7 +18,7 @@ def check_path(path, content=None):
     errors=[]
     if PRIVATE_PARTS.intersection(path.parts) or path.name=='appsettings.json':
         errors.append('local/private file')
-    if path.suffix.lower() in ('.log','.dmp','.mp4','.mov','.mkv') or 'codex-clipboard' in path.name:
+    if path.suffix.lower() in ('.log','.dmp','.mp4','.mov','.mkv') or 'clipboard' in path.name.lower():
         errors.append('diagnostic or user recording')
     if path.as_posix().startswith('tests/fixtures/') and path.suffix.lower() in ('.npz','.png','.jpg','.jpeg'):
         errors.append('raw user test fixture; use synthetic scenes')

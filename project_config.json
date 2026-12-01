@@ -1,0 +1,8 @@
+{
+    "repository": "molezi/MRA",
+    "maafw": "5.16.1",
+    "legacy_maafw": "5.10.2",
+    "mfa": "v2.16.6",
+    "mxu": "v2.11.2",
+    "ocr_model": "ppocr_v5"
+}

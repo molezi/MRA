@@ -1,0 +1,1326 @@
+{
+  "target": "assets/resource/tasks/活动.json",
+  "order": [
+    "点击加速",
+    "回到关卡了",
+    "活动退出",
+    "战斗次数",
+    "进入关卡",
+    "节点1索敌成功",
+    "节点1战斗开始",
+    "节点1识别阵型",
+    "节点1阵型",
+    "节点1阵型锚点",
+    "节点1阵型锚点2",
+    "节点1点击继续",
+    "节点1再点继续",
+    "进入战斗节点1",
+    "节点2索敌成功",
+    "节点2战斗开始",
+    "节点2识别阵型",
+    "节点2阵型",
+    "节点2阵型锚点",
+    "节点2阵型锚点2",
+    "节点2点击继续",
+    "节点2再点继续",
+    "进入战斗节点2",
+    "节点3索敌成功",
+    "节点3战斗开始",
+    "节点3识别阵型",
+    "节点3阵型",
+    "节点3阵型锚点",
+    "节点3阵型锚点2",
+    "节点3点击继续",
+    "节点3再点继续",
+    "进入战斗节点3",
+    "节点4索敌成功",
+    "节点4战斗开始",
+    "节点4识别阵型",
+    "节点4阵型",
+    "节点4阵型锚点",
+    "节点4阵型锚点2",
+    "节点4点击继续",
+    "节点4再点继续",
+    "进入战斗节点4",
+    "节点5索敌成功",
+    "节点5战斗开始",
+    "节点5识别阵型",
+    "节点5阵型",
+    "节点5阵型锚点",
+    "节点5阵型锚点2",
+    "节点5点击继续",
+    "节点5再点继续",
+    "进入战斗节点5",
+    "节点6索敌成功",
+    "节点6战斗开始",
+    "节点6识别阵型",
+    "节点6阵型",
+    "节点6阵型锚点",
+    "节点6阵型锚点2",
+    "节点6点击继续",
+    "节点6再点继续",
+    "进入战斗节点6",
+    "最终阵型",
+    "处于战斗中",
+    "战斗SL",
+    "战斗SL记入次数",
+    "战斗大破回港",
+    "战斗回港",
+    "结束开始唤醒",
+    "开始导航",
+    "活动不导航",
+    "活动导航"
+  ],
+  "static": {
+    "点击加速": {
+      "expected": [
+        "满足.*条件",
+        "遭遇[敌敵]方[舰艦][队隊]",
+        "[预預][测測].*索[敌敵].*成功率",
+        "^索[敌敵](中|[开開]始|成功|失[败敗])?[！!… .]*$"
+      ],
+      "roi": [
+        150,
+        220,
+        1130,
+        480
+      ],
+      "target": [
+        620,
+        30,
+        40,
+        20
+      ],
+      "pre_delay": 0,
+      "post_delay": 50,
+      "post_wait_freezes": 0,
+      "rate_limit": 150,
+      "next": [
+        "活动加速结束检测",
+        "点击加速",
+        "无动作结束"
+      ],
+      "repeat": 3,
+      "repeat_delay": 100,
+      "repeat_wait_freezes": 0
+    },
+    "回到关卡了": {
+      "expected": "出击准备",
+      "roi": [
+        980,
+        581,
+        254,
+        75
+      ]
+    },
+    "活动退出": {
+      "enabled": true
+    },
+    "战斗次数": {
+      "next": [
+        "进入关卡",
+        "活动未检测到出击准备按钮",
+        "[JumpBack]活动困难模式",
+        "关卡入口导航"
+      ]
+    },
+    "进入关卡": {
+      "expected": "出击准备",
+      "roi": [
+        980,
+        581,
+        254,
+        75
+      ],
+      "next": [
+        "[JumpBack]重新连接",
+        "确认进入关卡"
+      ],
+      "on_error": [
+        "进入关卡",
+        "任务出错"
+      ],
+      "anchor": {
+        "活动恢复目标": ""
+      }
+    },
+    "最终阵型": {
+      "pre_delay": 0,
+      "post_delay": 0,
+      "post_wait_freezes": 0
+    },
+    "处于战斗中": {
+      "pre_delay": 0,
+      "post_delay": 250,
+      "post_wait_freezes": 0
+    },
+    "战斗SL": {
+      "next": [
+        "500船检测",
+        "[JumpBack]重新连接",
+        "活动恢复不计次"
+      ]
+    },
+    "战斗SL记入次数": {
+      "next": [
+        "500船检测",
+        "[JumpBack]重新连接",
+        "活动恢复计次"
+      ]
+    },
+    "战斗大破回港": {
+      "next": [
+        "500船检测",
+        "[JumpBack]重新连接",
+        "活动恢复计次"
+      ]
+    },
+    "战斗回港": {
+      "next": [
+        "500船检测",
+        "[JumpBack]重新连接",
+        "活动恢复计次"
+      ]
+    },
+    "结束开始唤醒": {
+      "next": [
+        "活动恢复不计次"
+      ]
+    },
+    "开始导航": {
+      "next": [
+        "活动恢复不计次"
+      ]
+    },
+    "活动不导航": {
+      "next": [
+        "[JumpBack]重新连接",
+        "活动恢复分流"
+      ],
+      "post_wait_freezes": 0
+    },
+    "活动导航": {
+      "timeout": 60000,
+      "rate_limit": 250
+    }
+  },
+  "families": [
+    {
+      "name": "节点{index}索敌成功",
+      "template": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0
+      },
+      "variants": [
+        {
+          "name": "节点1索敌成功",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2索敌成功",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3索敌成功",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4索敌成功",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5索敌成功",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6索敌成功",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "节点{index}战斗开始",
+      "template": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "on_error": [
+          "活动恢复识别关卡",
+          "活动恢复识别主界面",
+          "活动恢复识别登录",
+          "任务出错"
+        ]
+      },
+      "variants": [
+        {
+          "name": "节点1战斗开始",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2战斗开始",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3战斗开始",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4战斗开始",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5战斗开始",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6战斗开始",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "节点{index}识别阵型",
+      "template": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0
+      },
+      "variants": [
+        {
+          "name": "节点1识别阵型",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2识别阵型",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3识别阵型",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4识别阵型",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5识别阵型",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6识别阵型",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "节点{index}阵型",
+      "template": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0
+      },
+      "variants": [
+        {
+          "name": "节点1阵型",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2阵型",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3阵型",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4阵型",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5阵型",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6阵型",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "节点{index}阵型锚点",
+      "template": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0
+      },
+      "variants": [
+        {
+          "name": "节点1阵型锚点",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2阵型锚点",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3阵型锚点",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4阵型锚点",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5阵型锚点",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6阵型锚点",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "节点{index}阵型锚点2",
+      "template": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0
+      },
+      "variants": [
+        {
+          "name": "节点1阵型锚点2",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2阵型锚点2",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3阵型锚点2",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4阵型锚点2",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5阵型锚点2",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6阵型锚点2",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "节点{index}点击继续",
+      "template": {
+        "pre_delay": 0,
+        "post_delay": 50,
+        "post_wait_freezes": 0,
+        "target": [
+          1208,
+          140,
+          24,
+          160
+        ],
+        "target_offset": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "variants": [
+        {
+          "name": "节点1点击继续",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2点击继续",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3点击继续",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4点击继续",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5点击继续",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6点击继续",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "节点{index}再点继续",
+      "template": {
+        "pre_delay": 0,
+        "post_delay": 50,
+        "post_wait_freezes": 0,
+        "target": [
+          1208,
+          140,
+          24,
+          160
+        ],
+        "target_offset": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "repeat": 3,
+        "repeat_delay": 100,
+        "repeat_wait_freezes": 0
+      },
+      "variants": [
+        {
+          "name": "节点1再点继续",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "节点2再点继续",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "节点3再点继续",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "节点4再点继续",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "节点5再点继续",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "节点6再点继续",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "进入战斗节点{index}",
+      "template": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "next": [
+          "节点{index}索敌成功",
+          "[JumpBack]重新连接",
+          "[JumpBack]点击确认",
+          "[JumpBack]点击加速",
+          "[JumpBack]选择战况",
+          "活动节点{index}战斗接管"
+        ],
+        "on_error": [
+          "活动恢复识别关卡",
+          "活动恢复识别主界面",
+          "活动恢复识别登录",
+          "任务出错"
+        ]
+      },
+      "variants": [
+        {
+          "name": "进入战斗节点1",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "进入战斗节点2",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          },
+          "patch": {
+            "next": [
+              "节点2索敌成功",
+              "[JumpBack]重新连接",
+              "[JumpBack]点击确认",
+              "[JumpBack]点击加速",
+              "[JumpBack]选择战况",
+              "活动节点2战斗接管",
+              "回到关卡了",
+              "回到关卡了2"
+            ]
+          }
+        },
+        {
+          "name": "进入战斗节点3",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          },
+          "patch": {
+            "next": [
+              "节点3索敌成功",
+              "[JumpBack]重新连接",
+              "[JumpBack]点击确认",
+              "[JumpBack]点击加速",
+              "[JumpBack]选择战况",
+              "活动节点3战斗接管",
+              "回到关卡了",
+              "回到关卡了2"
+            ]
+          }
+        },
+        {
+          "name": "进入战斗节点4",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          },
+          "patch": {
+            "next": [
+              "节点4索敌成功",
+              "[JumpBack]重新连接",
+              "[JumpBack]点击确认",
+              "[JumpBack]点击加速",
+              "[JumpBack]选择战况",
+              "活动节点4战斗接管",
+              "回到关卡了",
+              "回到关卡了2"
+            ]
+          }
+        },
+        {
+          "name": "进入战斗节点5",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          },
+          "patch": {
+            "next": [
+              "节点5索敌成功",
+              "[JumpBack]重新连接",
+              "[JumpBack]点击确认",
+              "[JumpBack]点击加速",
+              "[JumpBack]选择战况",
+              "活动节点5战斗接管",
+              "回到关卡了",
+              "回到关卡了2"
+            ]
+          }
+        },
+        {
+          "name": "进入战斗节点6",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          },
+          "patch": {
+            "next": [
+              "节点6索敌成功",
+              "[JumpBack]重新连接",
+              "[JumpBack]点击确认",
+              "[JumpBack]点击加速",
+              "[JumpBack]选择战况",
+              "活动节点6战斗接管",
+              "回到关卡了",
+              "回到关卡了2"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "document": {
+    "task": [
+      {
+        "name": "刷活动",
+        "entry": "进入活动",
+        "default_check": false,
+        "description": "./docs/刷活动.md",
+        "option": [
+          "活动选择模式"
+        ],
+        "pipeline_override": {
+          "结束开始唤醒": {
+            "next": [
+              "活动未启用导航",
+              "进入活动"
+            ]
+          }
+        }
+      }
+    ],
+    "option": {
+      "活动选择模式": {
+        "cases": [
+          {
+            "name": "常规活动",
+            "pipeline_override": {},
+            "option": [
+              "使用自定义导航",
+              "选择编队",
+              "活动无限次数",
+              "战斗自动补给",
+              "战斗大破/中破舰船处理",
+              "船舱满后操作（危险功能）",
+              "战斗使用军阶buff",
+              "战斗节点数",
+              "凹点位节点",
+              "战斗索敌失败重开",
+              "战斗检测目标舰种",
+              "默认迂回节点",
+              "迂回失败后重开",
+              "默认远程打击节点",
+              "索敌后撤退",
+              "默认阵型",
+              "第二阵型",
+              "追击模式"
+            ]
+          },
+          {
+            "name": "立体强袭",
+            "pipeline_override": {
+              "进入活动": {
+                "next": [
+                  "[JumpBack]重新连接",
+                  "立体强袭开始"
+                ]
+              }
+            },
+            "option": [
+              "立体强袭阵型",
+              "立体强袭无限次数",
+              "立体强袭大破/中破舰船处理",
+              "立体强袭允许追击"
+            ]
+          },
+          {
+            "name": "自动答题",
+            "pipeline_override": {
+              "进入活动": {
+                "next": [
+                  "[JumpBack]重新连接",
+                  "检查题目"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "使用自定义导航": {
+        "type": "switch",
+        "description": "./docs/自定义导航.md",
+        "cases": [
+          {
+            "name": "No",
+            "pipeline_override": {
+              "拆船结束退出": {
+                "next": [
+                  "活动恢复不计次"
+                ]
+              },
+              "活动未启用导航": {
+                "enabled": true
+              },
+              "活动未检测到出击准备按钮": {
+                "enabled": true
+              },
+              "活动恢复导航": {
+                "enabled": false
+              }
+            }
+          },
+          {
+            "name": "Yes",
+            "pipeline_override": {
+              "进入活动": {
+                "next": [
+                  "[JumpBack]重新连接",
+                  "[JumpBack]领取奖励",
+                  "活动不导航",
+                  "[JumpBack]退出",
+                  "活动导航"
+                ]
+              },
+              "拆船结束退出": {
+                "next": [
+                  "活动恢复不计次"
+                ]
+              },
+              "关卡入口导航": {
+                "enabled": true
+              },
+              "活动恢复导航": {
+                "enabled": true
+              }
+            },
+            "option": [
+              "活动入口识别",
+              "活动困难模式",
+              "关卡入口识别",
+              "启用自动答题"
+            ]
+          }
+        ]
+      },
+      "活动入口识别": {
+        "cases": [
+          {
+            "name": "OCR",
+            "pipeline_override": {},
+            "option": [
+              "活动入口名称"
+            ]
+          },
+          {
+            "name": "模板",
+            "pipeline_override": {},
+            "option": [
+              "活动入口模板"
+            ]
+          }
+        ]
+      },
+      "活动入口名称": {
+        "type": "input",
+        "inputs": [
+          {
+            "name": "活动入口识别名称",
+            "default": "纵横大洋",
+            "pipeline_type": "string",
+            "verify": ".+",
+            "pattern_msg": "不能为空"
+          }
+        ],
+        "pipeline_override": {
+          "活动入口导航": {
+            "recognition": "OCR",
+            "expected": [
+              "{活动入口识别名称}"
+            ]
+          }
+        }
+      },
+      "活动入口模板": {
+        "type": "input",
+        "inputs": [
+          {
+            "name": "活动入口模板名称",
+            "default": "{活动入口模板名称}",
+            "pipeline_type": "string",
+            "verify": ".+",
+            "pattern_msg": "不能为空"
+          }
+        ],
+        "pipeline_override": {
+          "活动入口导航": {
+            "template": "活动导航/{活动入口模板名称}.png"
+          }
+        }
+      },
+      "关卡入口模板": {
+        "type": "input",
+        "inputs": [
+          {
+            "name": "关卡入口模板名称",
+            "default": "{关卡入口模板名称}",
+            "pipeline_type": "string",
+            "verify": ".+",
+            "pattern_msg": "不能为空"
+          }
+        ],
+        "pipeline_override": {
+          "关卡入口导航": {
+            "template": "活动导航/{关卡入口模板名称}.png"
+          }
+        }
+      },
+      "活动困难模式": {
+        "type": "switch",
+        "description": "如果需要选择“困难模式”，请勾选此项",
+        "cases": [
+          {
+            "name": "No",
+            "pipeline_override": {}
+          },
+          {
+            "name": "Yes",
+            "pipeline_override": {
+              "活动困难模式": {
+                "enabled": true
+              }
+            }
+          }
+        ]
+      },
+      "关卡入口识别": {
+        "cases": [
+          {
+            "name": "OCR",
+            "pipeline_override": {},
+            "option": [
+              "关卡入口名称"
+            ]
+          },
+          {
+            "name": "坐标",
+            "pipeline_override": {},
+            "option": [
+              "关卡坐标识别"
+            ]
+          },
+          {
+            "name": "模板",
+            "pipeline_override": {},
+            "option": [
+              "关卡入口模板"
+            ]
+          }
+        ]
+      },
+      "关卡入口名称": {
+        "type": "input",
+        "inputs": [
+          {
+            "name": "关卡入口识别名称",
+            "default": "激战旋涡",
+            "pipeline_type": "string",
+            "verify": ".+",
+            "pattern_msg": "不能为空"
+          }
+        ],
+        "pipeline_override": {
+          "关卡入口导航": {
+            "recognition": "OCR",
+            "expected": [
+              "{关卡入口识别名称}"
+            ]
+          }
+        }
+      },
+      "关卡坐标识别": {
+        "type": "input",
+        "inputs": [
+          {
+            "name": "关卡界面标题",
+            "description": "位于关卡入口界面上方的文字，通常是活动名",
+            "default": "纵横大洋",
+            "pipeline_type": "string",
+            "verify": ".+",
+            "pattern_msg": "不能为空"
+          },
+          {
+            "name": "关卡入口坐标X",
+            "default": "200",
+            "pipeline_type": "int",
+            "verify": "^[1-9][0-9]*$",
+            "pattern_msg": "必须为正整数"
+          },
+          {
+            "name": "关卡入口坐标Y",
+            "default": "200",
+            "pipeline_type": "int",
+            "verify": "^[1-9][0-9]*$",
+            "pattern_msg": "必须为正整数"
+          }
+        ],
+        "pipeline_override": {
+          "关卡入口导航": {
+            "recognition": "OCR",
+            "expected": [
+              "{关卡界面标题}"
+            ],
+            "roi": [
+              90,
+              2,
+              1176,
+              207
+            ],
+            "target": [
+              "{关卡入口坐标X}",
+              "{关卡入口坐标Y}"
+            ]
+          }
+        }
+      },
+      "启用自动答题": {
+        "type": "switch",
+        "description": "导航到关卡界面弹窗是否答题时自动进入答题",
+        "cases": [
+          {
+            "name": "No",
+            "pipeline_override": {}
+          },
+          {
+            "name": "Yes",
+            "pipeline_override": {
+              "答题确认": {
+                "enabled": true
+              }
+            }
+          }
+        ]
+      },
+      "活动无限次数": {
+        "type": "switch",
+        "cases": [
+          {
+            "name": "No",
+            "pipeline_override": {},
+            "option": [
+              "活动指定次数"
+            ]
+          },
+          {
+            "name": "Yes",
+            "pipeline_override": {},
+            "option": [
+              "活动无限次数终止条件"
+            ]
+          }
+        ]
+      },
+      "活动无限次数终止条件": {
+        "description": "直到捞船达到上限停止属于测试功能，可能不稳定",
+        "cases": [
+          {
+            "name": "（测试）捞船达到上限",
+            "pipeline_override": {
+              "500船检测": {
+                "enabled": true
+              }
+            }
+          },
+          {
+            "name": "旗舰等级",
+            "pipeline_override": {
+              "战斗检测等级": {
+                "enabled": true
+              }
+            }
+          }
+        ]
+      },
+      "活动指定次数": {
+        "type": "input",
+        "inputs": [
+          {
+            "name": "活动指定次数",
+            "description": "撤退和重开均不计入次数（部分选项除外）",
+            "default": "1",
+            "pipeline_type": "int",
+            "verify": "^[1-9][0-9]*$",
+            "pattern_msg": "必须为正整数"
+          }
+        ],
+        "pipeline_override": {
+          "战斗次数": {
+            "max_hit": "{活动指定次数}"
+          }
+        }
+      },
+      "立体强袭阵型": {
+        "cases": [
+          {
+            "name": "单纵阵",
+            "pipeline_override": {
+              "立体强袭阵型": {
+                "expected": "单纵"
+              }
+            }
+          },
+          {
+            "name": "复纵阵",
+            "pipeline_override": {
+              "立体强袭阵型": {
+                "expected": "复纵"
+              }
+            }
+          },
+          {
+            "name": "轮型阵",
+            "pipeline_override": {
+              "立体强袭阵型": {
+                "expected": "轮型"
+              }
+            }
+          },
+          {
+            "name": "梯形阵",
+            "pipeline_override": {
+              "立体强袭阵型": {
+                "expected": "梯形"
+              }
+            }
+          },
+          {
+            "name": "单横阵",
+            "pipeline_override": {
+              "立体强袭阵型": {
+                "expected": "横阵"
+              }
+            }
+          }
+        ]
+      },
+      "立体强袭无限次数": {
+        "cases": [
+          {
+            "name": "开启",
+            "pipeline_override": {}
+          },
+          {
+            "name": "旗舰等级满级时终止任务",
+            "pipeline_override": {
+              "立体强袭检测等级": {
+                "enabled": true
+              }
+            }
+          }
+        ]
+      },
+      "立体强袭大破/中破舰船处理": {
+        "cases": [
+          {
+            "name": "存在大破修大破",
+            "pipeline_override": {
+              "立体强袭修理检测中破": {
+                "enabled": false
+              },
+              "立体强袭修理中破舰船": {
+                "enabled": false
+              }
+            }
+          },
+          {
+            "name": "存在大破修中/大破",
+            "pipeline_override": {
+              "立体强袭修理检测中破": {
+                "enabled": false
+              }
+            }
+          },
+          {
+            "name": "存在中破修中/大破",
+            "pipeline_override": {}
+          },
+          {
+            "name": "存在大破终止战斗",
+            "pipeline_override": {
+              "立体强袭修理检测中破": {
+                "enabled": false
+              },
+              "立体强袭修理检测大破": {
+                "next": [
+                  "[JumpBack]重新连接",
+                  "退出立体强袭"
+                ]
+              }
+            }
+          },
+          {
+            "name": "存在中破终止战斗",
+            "pipeline_override": {
+              "立体强袭修理检测中破": {
+                "next": [
+                  "[JumpBack]重新连接",
+                  "退出立体强袭"
+                ]
+              },
+              "立体强袭修理检测大破": {
+                "next": [
+                  "[JumpBack]重新连接",
+                  "退出立体强袭"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "立体强袭允许追击": {
+        "type": "switch",
+        "cases": [
+          {
+            "name": "Yes",
+            "pipeline_override": {}
+          },
+          {
+            "name": "No",
+            "pipeline_override": {
+              "立体强袭追击": {
+                "expected": [
+                  "放弃"
+                ],
+                "roi": [
+                  796,
+                  447,
+                  84,
+                  43
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "pointer": [
+    "option",
+    "活动选择模式",
+    "cases",
+    0,
+    "pipeline_override"
+  ]
+}

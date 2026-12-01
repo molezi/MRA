@@ -1,0 +1,539 @@
+{
+  "target": "assets/resource/pipeline/活動.json",
+  "order": [
+    "活动加速结束检测",
+    "进入活动",
+    "活动不导航",
+    "活动导航",
+    "活动入口导航",
+    "活动困难模式",
+    "关卡入口导航",
+    "点错了检测",
+    "点错了取消",
+    "答题检测",
+    "答题确认",
+    "答题取消",
+    "检查题目",
+    "选择A",
+    "选择B",
+    "选择C",
+    "选择D",
+    "选择确认",
+    "选择确认1",
+    "正确答案",
+    "选择下一题",
+    "无脑取消",
+    "活动未启用导航",
+    "活动未检测到出击准备按钮",
+    "活动节点1战斗接管",
+    "活动节点2战斗接管",
+    "活动节点3战斗接管",
+    "活动节点4战斗接管",
+    "活动节点5战斗接管",
+    "活动节点6战斗接管"
+  ],
+  "static": {
+    "活动加速结束检测": {
+      "recognition": "OCR",
+      "expected": [
+        "[开開]始[战戰][斗鬥]",
+        "撤退",
+        "[纵縱横橫][阵陣]",
+        "[轮輪]型",
+        "梯形",
+        "追[击擊]",
+        "放[弃棄]",
+        "[点點][击擊][继繼][续續]"
+      ],
+      "roi": [
+        700,
+        80,
+        580,
+        640
+      ],
+      "pre_delay": 0,
+      "post_delay": 0,
+      "post_wait_freezes": 0
+    },
+    "进入活动": {
+      "next": [
+        "[JumpBack]重新连接",
+        "战斗次数"
+      ]
+    },
+    "活动不导航": {
+      "recognition": "OCR",
+      "expected": "出击准备",
+      "roi": [
+        980,
+        581,
+        254,
+        75
+      ],
+      "next": [
+        "[JumpBack]重新连接",
+        "战斗次数"
+      ]
+    },
+    "活动导航": {
+      "timeout": 900000,
+      "pre_delay": 0,
+      "post_delay": 0,
+      "rate_limit": 0,
+      "post_wait_freezes": 0,
+      "next": [
+        "活动入口导航"
+      ]
+    },
+    "活动入口导航": {
+      "recognition": "TemplateMatch",
+      "template": "活动导航/{活动入口模板名称}.png",
+      "action": "Click",
+      "roi": [
+        1083,
+        195,
+        191,
+        317
+      ],
+      "post_wait_freezes": 500,
+      "pre_delay": 0,
+      "post_delay": 0,
+      "rate_limit": 500,
+      "next": [
+        "[JumpBack]重新连接",
+        "点错了检测",
+        "[JumpBack]活动困难模式",
+        "关卡入口导航"
+      ],
+      "focus": {
+        "Node.Recognition.Succeeded": "{name}"
+      }
+    },
+    "活动困难模式": {
+      "recognition": "TemplateMatch",
+      "template": "战斗/活动困难模式.png",
+      "roi": [
+        1,
+        616,
+        157,
+        72
+      ],
+      "action": "Click",
+      "post_delay": 1000,
+      "enabled": false,
+      "focus": {
+        "Node.Recognition.Succeeded": "切换模式"
+      }
+    },
+    "关卡入口导航": {
+      "recognition": "TemplateMatch",
+      "template": "活动导航/{关卡入口模板名称}.png",
+      "action": "Click",
+      "post_delay": 1000,
+      "next": [
+        "[JumpBack]重新连接",
+        "[JumpBack]答题检测",
+        "活动不导航",
+        "关卡入口导航",
+        "[JumpBack]退出"
+      ],
+      "enabled": false,
+      "focus": {
+        "Node.Recognition.Succeeded": "{name}"
+      }
+    },
+    "点错了检测": {
+      "recognition": "OCR",
+      "expected": "是否跳转前往预定页面",
+      "roi": [
+        494,
+        256,
+        294,
+        77
+      ],
+      "pre_delay": 0,
+      "post_delay": 0,
+      "rate_limit": 500,
+      "post_wait_freezes": 500,
+      "next": [
+        "[JumpBack]重新连接",
+        "点错了取消"
+      ]
+    },
+    "点错了取消": {
+      "recognition": "OCR",
+      "expected": "取消",
+      "action": "Click",
+      "timeout": 900000,
+      "pre_delay": 0,
+      "post_delay": 0,
+      "rate_limit": 0,
+      "post_wait_freezes": 0,
+      "roi": [
+        728,
+        380,
+        130,
+        54
+      ],
+      "next": [
+        "活动入口导航"
+      ]
+    },
+    "答题检测": {
+      "recognition": "OCR",
+      "expected": "是否进行答题",
+      "roi": [
+        538,
+        266,
+        192,
+        52
+      ],
+      "post_delay": 2000,
+      "next": [
+        "[JumpBack]重新连接",
+        "答题确认",
+        "答题取消"
+      ]
+    },
+    "答题确认": {
+      "recognition": "OCR",
+      "expected": "确认",
+      "action": "Click",
+      "roi": [
+        411,
+        356,
+        145,
+        104
+      ],
+      "enabled": false,
+      "post_delay": 2000,
+      "next": [
+        "[JumpBack]重新连接",
+        "检查题目"
+      ]
+    },
+    "答题取消": {
+      "recognition": "OCR",
+      "expected": "取消",
+      "action": "Click",
+      "roi": [
+        740,
+        381,
+        110,
+        55
+      ]
+    },
+    "检查题目": {
+      "next": [
+        "[JumpBack]重新连接",
+        "选择A",
+        "选择B",
+        "选择C",
+        "选择D"
+      ]
+    },
+    "选择A": {
+      "recognition": "OCR",
+      "expected": [
+        "A"
+      ],
+      "roi": [
+        58,
+        311,
+        253,
+        70
+      ],
+      "action": "Click",
+      "target_offset": [
+        50,
+        0,
+        0,
+        0
+      ],
+      "next": [
+        "[JumpBack]重新连接",
+        "选择确认",
+        "正确答案",
+        "无动作结束"
+      ]
+    },
+    "选择B": {
+      "recognition": "OCR",
+      "expected": [
+        "B"
+      ],
+      "roi": [
+        101,
+        384,
+        178,
+        65
+      ],
+      "action": "Click",
+      "target_offset": [
+        50,
+        0,
+        0,
+        0
+      ],
+      "next": [
+        "[JumpBack]重新连接",
+        "选择确认",
+        "正确答案",
+        "无动作结束"
+      ]
+    },
+    "选择C": {
+      "recognition": "OCR",
+      "expected": [
+        "C"
+      ],
+      "roi": [
+        71,
+        455,
+        196,
+        65
+      ],
+      "action": "Click",
+      "target_offset": [
+        50,
+        0,
+        0,
+        0
+      ],
+      "next": [
+        "[JumpBack]重新连接",
+        "选择确认",
+        "正确答案",
+        "无动作结束"
+      ]
+    },
+    "选择D": {
+      "recognition": "OCR",
+      "expected": [
+        "D"
+      ],
+      "roi": [
+        115,
+        516,
+        151,
+        80
+      ],
+      "action": "Click",
+      "target_offset": [
+        50,
+        0,
+        0,
+        0
+      ],
+      "next": [
+        "[JumpBack]重新连接",
+        "选择确认",
+        "正确答案",
+        "无动作结束"
+      ]
+    },
+    "选择确认": {
+      "recognition": "OCR",
+      "expected": [
+        "确认"
+      ],
+      "roi": [
+        1065,
+        647,
+        153,
+        62
+      ],
+      "action": "Click",
+      "next": [
+        "[JumpBack]重新连接",
+        "无脑取消",
+        "选择确认1",
+        "正确答案",
+        "无动作结束"
+      ]
+    },
+    "选择确认1": {
+      "recognition": "OCR",
+      "expected": [
+        "确认"
+      ],
+      "action": "Click",
+      "next": [
+        "[JumpBack]重新连接",
+        "检查题目"
+      ]
+    },
+    "正确答案": {
+      "recognition": "OCR",
+      "expected": [
+        "正确答案"
+      ],
+      "roi": [
+        901,
+        308,
+        303,
+        277
+      ],
+      "next": [
+        "[JumpBack]重新连接",
+        "选择下一题",
+        "无动作结束"
+      ]
+    },
+    "选择下一题": {
+      "recognition": "OCR",
+      "expected": [
+        "下一题"
+      ],
+      "roi": [
+        1065,
+        647,
+        153,
+        62
+      ],
+      "action": "Click",
+      "next": [
+        "[JumpBack]重新连接",
+        "检查题目"
+      ]
+    },
+    "无脑取消": {
+      "recognition": "OCR",
+      "expected": [
+        "取消"
+      ],
+      "roi": [
+        721,
+        382,
+        145,
+        51
+      ],
+      "action": "Click",
+      "next": [
+        "[JumpBack]重新连接",
+        "检查题目"
+      ]
+    },
+    "活动未启用导航": {
+      "next": [
+        "无动作结束"
+      ],
+      "enabled": false,
+      "focus": {
+        "Node.Recognition.Succeeded": {
+          "content": "<span style=\"color: red;\">检测到未启用自定义导航，结束任务</span>",
+          "display": [
+            "log",
+            "notification",
+            "dialog"
+          ]
+        }
+      }
+    },
+    "活动未检测到出击准备按钮": {
+      "next": [
+        "[JumpBack]活动退出",
+        "[JumpBack]领取奖励",
+        "[JumpBack]退出",
+        "无动作结束"
+      ],
+      "enabled": false,
+      "focus": {
+        "Node.Recognition.Succeeded": {
+          "content": "<span style=\"color: red;\">未检测到出击准备按钮，无法继续任务</span>",
+          "display": [
+            "log",
+            "notification",
+            "dialog"
+          ]
+        }
+      }
+    }
+  },
+  "families": [
+    {
+      "name": "活动节点{index}战斗接管",
+      "template": {
+        "recognition": "OCR",
+        "expected": [
+          "选择阵型",
+          "選擇陣型",
+          "同航",
+          "反航",
+          "优势",
+          "劣势",
+          "優勢",
+          "劣勢",
+          "追[击擊]",
+          "放[弃棄]",
+          "[点點][击擊][继繼][续續]",
+          "远程打击结果"
+        ],
+        "roi": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 250,
+        "timeout": 90000,
+        "next": [
+          "节点{index}索敌成功",
+          "[JumpBack]重新连接",
+          "[JumpBack]节点{index}识别阵型",
+          "节点{index}点击继续",
+          "[JumpBack]节点{index}追击",
+          "[JumpBack]远程打击确认",
+          "[JumpBack]处于战斗中"
+        ]
+      },
+      "variants": [
+        {
+          "name": "活动节点1战斗接管",
+          "bindings": {
+            "index": 1,
+            "next": 2
+          }
+        },
+        {
+          "name": "活动节点2战斗接管",
+          "bindings": {
+            "index": 2,
+            "next": 3
+          }
+        },
+        {
+          "name": "活动节点3战斗接管",
+          "bindings": {
+            "index": 3,
+            "next": 4
+          }
+        },
+        {
+          "name": "活动节点4战斗接管",
+          "bindings": {
+            "index": 4,
+            "next": 5
+          }
+        },
+        {
+          "name": "活动节点5战斗接管",
+          "bindings": {
+            "index": 5,
+            "next": 6
+          }
+        },
+        {
+          "name": "活动节点6战斗接管",
+          "bindings": {
+            "index": 6,
+            "next": 7
+          }
+        }
+      ]
+    }
+  ]
+}

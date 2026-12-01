@@ -452,3 +452,18 @@ tools/ImageCropper/**/*.png
 
 config
 debug
+.venv*/
+.private/
+tests/fixtures/*.npz
+tests/fixtures/*.png
+tests/fixtures/*.jpg
+tests/fixtures/*.mp4
+**/pursuit-decisions/
+**/config/instances/
+**/appsettings.json
+python-embed/
+install-cli/
+install-mxu/
+MFA/
+MXU/
+.mra-package-*/

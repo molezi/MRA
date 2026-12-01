@@ -1,47 +1,53 @@
-# -*- coding: utf-8 -*-
-# 存放"需要跨任务/跨循环记住"的状态。
-属性列表 = ["火力", "鱼雷", "装甲", "对空"]
-已耗尽属性 = set()
-当前船可强化属性 = []
-当前船名 = ""
+"""Task-scoped enhancement state; uncertain readings never mutate resource facts."""
+from collections import OrderedDict
+from dataclasses import dataclass, field
 
-# 累加器：{key: 累计值}，进程内持久，跨任务不丢
+属性列表 = ['火力', '鱼雷', '装甲', '对空']
+
+@dataclass
+class EnhanceState:
+    depleted: set = field(default_factory=set)
+    attributes: list = field(default_factory=list)
+    ship_name: str = ''
+
+states = OrderedDict()
+
+def get(task_id):
+    if task_id not in states:
+        states[task_id] = EnhanceState()
+        while len(states) > 32:
+            states.popitem(last=False)
+    states.move_to_end(task_id)
+    return states[task_id]
+
+def reset(task_id):
+    states.pop(task_id, None)
+    return get(task_id)
+
+
+# Process-wide values shared by dynamic_ocr / accumulate_value (ported from the
+# upstream Agent). They are cleared together with the enhancement state.
 累加值 = {}
+识别缓存 = {}
 
 
-def 重置():
-    """开始一次完整任务前调用，清空相关的记忆。
-
-    """
-    已耗尽属性.clear()
-    当前船可强化属性.clear()
-    global 当前船名
-    当前船名 = ""
+def 清空共享数据():
     累加值.clear()
     识别缓存.clear()
 
 
 def 重置累加():
-    """清空累加值。用于需要重新开始统计的场景。"""
     累加值.clear()
 
 
-def 累加(key: str, value: float) -> float:
-    """把 value 加到 key 上，返回累加后的值。"""
+def 累加(key, value):
     累加值[key] = 累加值.get(key, 0) + value
     return 累加值[key]
 
-# 识别结果缓存：{key: 文本}，供 dynamic_ocr 的 from_cache 读取
-识别缓存 = {}
 
-
-def 重置缓存():
-    识别缓存.clear()
-
-
-def 存识别缓存(key: str, value: str) -> None:
+def 存识别缓存(key, value):
     识别缓存[key] = value
 
 
-def 取识别缓存(key: str, default: str = "") -> str:
+def 取识别缓存(key, default=''):
     return 识别缓存.get(key, default)

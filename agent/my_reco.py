@@ -1,14 +1,13 @@
 # -*- coding: utf-8 -*-
-from maa.agent.agent_server import AgentServer
-from maa.custom_recognition import CustomRecognition
-from maa.context import Context
-import enhance_state as st
-from logger import logger
 import json
 import re
-def 记录识别(名称: str, detail) -> None:
-    """把自定义识别结果打进文件日志（debug 级，不刷 UI），方便排查。"""
-    logger.debug(f"[识别] {名称}: {detail}")
+
+from maa.agent.agent_server import AgentServer
+from maa.custom_recognition import CustomRecognition
+import enhance_state as st
+from enhance_policy import stat_kind, material_value, result_kind, read_retry
+from logger import logger
+
 船位表 = [
     {
         "点击框": [59, 347, 124, 27],
@@ -56,333 +55,183 @@ def 记录识别(名称: str, detail) -> None:
         },
     },
 ]
-def 读一艘船(context: Context, image, 格子表: dict) -> list:
-    """读一艘船的四个格子，返回它"可强化"（读到 + 或数字）的属性列表。
-    纯函数，不写任何全局状态，供 enhance / upgrade 两个识别共用，互不影响。
-    """
-    可强化, _ = 读一艘船详情(context, image, 格子表)
-    return 可强化
-def 读一艘船详情(context: Context, image, 格子表: dict, 遇可强化即停: bool = False):
-    """读一艘船四个格子，返回 (可强化属性列表, 每格详情dict)。
-    详情格式：{属性名: "读到的原始文字" 或 "<未命中>"}，用于排查识别问题。
-    """
-    可强化 = []
-    详情 = {}
-    for 属性名, roi in 格子表.items():
-        reco = context.run_recognition(
-            "读强化格子",
-            image,
-            pipeline_override={"读强化格子": {"roi": roi}},
-        )
-        if reco is None or not reco.hit:
-            详情[属性名] = "<未命中>"
-            continue
-        文字 = str(reco.best_result.text)
-        详情[属性名] = 文字
-        有加号 = "+" in 文字
-        有数字 = any(c.isdigit() for c in 文字)
-        if 有加号 or 有数字:
-            可强化.append(属性名)
-            if 遇可强化即停:
+
+def ocr(context, image, name, roi):
+    reco = context.run_recognition(name, image, pipeline_override={name: {'roi': roi}})
+    if not reco or not reco.hit or reco.best_result is None:
+        return None
+    return getattr(reco.best_result, 'text', None)
+
+
+def selection(context, image, state, upgrade):
+    unknown = False
+    for ship in 船位表:
+        kinds = {}
+        ship_unknown = False
+        for attribute, roi in ship['格子'].items():
+            kind = stat_kind(ocr(context, image, '读强化格子', roi))
+            if kind == 'unknown':
+                ship_unknown = True
                 break
-    return 可强化, 详情
-def 读船名(context: Context, image, 点击框: list) -> str:
-    """复用"读强化格子"OCR 节点，读点击框位置的船名。"""
-    名字reco = context.run_recognition(
-        "读强化格子",
-        image,
-        pipeline_override={"读强化格子": {"roi": 点击框}},
-    )
-    if 名字reco is not None and 名字reco.hit:
-        return str(名字reco.best_result.text)
-    return "未知舰船"
-# ========== 识别1：在选船界面挑一艘该强化的船 ==========
-@AgentServer.custom_recognition("select_ship_to_enhance")
+            kinds[attribute] = kind
+        if ship_unknown:
+            unknown = True
+            continue
+        available = [a for a, kind in kinds.items() if kind == 'available']
+        suitable = (not available and 'max' in kinds.values()) if upgrade else any(a not in state.depleted for a in available)
+        if suitable:
+            name = ocr(context, image, '读强化格子', ship['点击框']) or '未知舰船'
+            return {'status':'selected', 'box':ship['点击框'], 'name':name,
+                    'attributes':available, 'upgrade':upgrade, 'readings':kinds}
+    return {'status':'unknown' if unknown else 'none', 'upgrade':upgrade}
+
+
+def select(context, argv, upgrade):
+    state = st.get(argv.task_detail.task_id)
+    result = read_retry(context, argv.image,
+                        lambda image: selection(context, image, state, upgrade),
+                        lambda value: value['status'] != 'unknown')
+    logger.debug(f'选船识别: {result}')
+    # A guarded action handles unknown results without ever clicking a dummy box.
+    return CustomRecognition.AnalyzeResult(box=result.get('box', [0,0,1,1]), detail=result)
+
+
+@AgentServer.custom_recognition('select_ship_to_enhance')
 class SelectShipToEnhance(CustomRecognition):
-    def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg):
-        for i, 船 in enumerate(船位表):
-            可强化属性, 详情 = 读一艘船详情(context, argv.image, 船["格子"])
-            记录识别("select_ship_to_enhance", f"船位{i + 1} 可强化={可强化属性 or '无'} 格子={详情}")
-            有效属性 = [a for a in 可强化属性 if a not in st.已耗尽属性]
-            if 有效属性:
-                st.当前船可强化属性 = 可强化属性
-                st.当前船名 = 读船名(context, argv.image, 船["点击框"])
-                detail = {"船名": st.当前船名, "可强化": 可强化属性, "有效": 有效属性}
-                记录识别("select_ship_to_enhance", f"选中 {detail}")
-                return CustomRecognition.AnalyzeResult(
-                    box=船["点击框"],
-                    detail=detail,
-                )
-        记录识别("select_ship_to_enhance", "本屏无可强化的船")
-        return CustomRecognition.AnalyzeResult(
-            box=None,
-            detail={"结论": "本屏无可强化的船"},
-        )
-# ========== 识别2：读素材界面右上角四个属性值 ==========
-@AgentServer.custom_recognition("read_material_values")
-class ReadMaterialValues(CustomRecognition):
-    def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg):
-        数值框 = {
-            "火力": [1172, 106, 77, 31],
-            "鱼雷": [1172, 142, 77, 31],
-            "装甲": [1172, 178, 77, 31],
-            "对空": [1172, 214, 77, 31],
-        }
-        待查属性 = [a for a in st.当前船可强化属性 if a in 数值框] if st.当前船可强化属性 else list(数值框)
-        数值 = {}
-        for 属性名 in 待查属性:
-            roi = 数值框[属性名]
-            reco = context.run_recognition(
-                "读素材数值",
-                argv.image,
-                pipeline_override={"读素材数值": {"roi": roi}},
-            )
-            if reco is None or not reco.hit:
-                数值[属性名] = 0
-                continue
-            try:
-                数值[属性名] = int(str(reco.best_result.text).strip())
-            except ValueError:
-                数值[属性名] = 0
-        记录识别("read_material_values", 数值)
-        return CustomRecognition.AnalyzeResult(
-            box=[0, 0, 1, 1],
-            detail=数值,
-        )
-# ========== 识别3：读强化确认界面右侧四行的 MAX 状态 ==========
-@AgentServer.custom_recognition("read_enhance_result")
-class ReadEnhanceResult(CustomRecognition):
-    def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg):
-        行框 = {
-            "火力": [1204, 119, 53, 30],
-            "鱼雷": [1204, 205, 53, 30],
-            "装甲": [1204, 291, 53, 30],
-            "对空": [1204, 377, 53, 30],
-        }
-        待查属性 = [a for a in st.当前船可强化属性 if a in 行框] if st.当前船可强化属性 else list(行框)
-        结果 = {}
-        for 属性名 in 待查属性:
-            roi = 行框[属性名]
-            reco = context.run_recognition(
-                "读强化结果",
-                argv.image,
-                pipeline_override={"读强化结果": {"roi": roi}},
-            )
-            if reco is None or not reco.hit:
-                结果[属性名] = "不可强化"
-            elif "MAX" in str(reco.best_result.text).upper():
-                结果[属性名] = "MAX"
-            else:
-                结果[属性名] = "可强化"
-        记录识别("read_enhance_result", 结果)
-        return CustomRecognition.AnalyzeResult(
-            box=[0, 0, 1, 1],
-            detail=结果,
-        )
-# ========== 识别4：挑一艘"已强化满"的船（用于升级技能，逻辑与识别1相反） ==========
-@AgentServer.custom_recognition("select_ship_to_upgrade")
+    def analyze(self, context, argv):
+        return select(context, argv, False)
+
+
+@AgentServer.custom_recognition('select_ship_to_upgrade')
 class SelectShipToUpgrade(CustomRecognition):
-    def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg):
-        for i, 船 in enumerate(船位表):
-            可强化属性, 详情 = 读一艘船详情(context, argv.image, 船["格子"], 遇可强化即停=True)
-            记录识别("select_ship_to_upgrade", f"船位{i + 1} 可强化={可强化属性 or '无'} 格子={详情}")
-            # 与 enhance 相反：四个格子都没有 + / 数字（可强化属性为空）→ 视为已强化满
-            if not 可强化属性:
-                st.当前船名 = 读船名(context, argv.image, 船["点击框"])
-                logger.info(f"选中已强化满的船：{st.当前船名}")
-                return CustomRecognition.AnalyzeResult(
-                    box=船["点击框"],
-                    detail={"船名": st.当前船名, "状态": "已强化满", "识别详情": 详情},
-                )
-        记录识别("select_ship_to_upgrade", "本屏无已强化满的船")
-        return CustomRecognition.AnalyzeResult(
-            box=None,
-            detail={"结论": "本屏无已强化满的船"},
-        )
-# ========== 识别5：读技能升级后的技能等级（供升级完成播报用） ==========
-@AgentServer.custom_recognition("read_skill_level")
+    def analyze(self, context, argv):
+        return select(context, argv, True)
+
+
+MATERIAL_ROIS = {'火力':[1172,106,77,31], '鱼雷':[1172,142,77,31],
+                 '装甲':[1172,178,77,31], '对空':[1172,214,77,31]}
+RESULT_ROIS = {'火力':[1204,119,53,30], '鱼雷':[1204,205,53,30],
+               '装甲':[1204,291,53,30], '对空':[1204,377,53,30]}
+
+
+def read_attributes(context, argv, rois, node, parse):
+    required = st.get(argv.task_detail.task_id).attributes
+    cached = {}
+    def read(image):
+        for a in required:
+            if cached.get(a) is None:
+                cached[a] = parse(ocr(context, image, node, rois[a]))
+        return dict(cached)
+    values = read_retry(context, argv.image, read,
+                        lambda value: bool(value) and all(v is not None for v in value.values()))
+    return CustomRecognition.AnalyzeResult(box=[0,0,1,1], detail=values)
+
+
+@AgentServer.custom_recognition('read_material_values')
+class ReadMaterialValues(CustomRecognition):
+    def analyze(self, context, argv):
+        return read_attributes(context,argv,MATERIAL_ROIS,'读素材数值',material_value)
+
+
+@AgentServer.custom_recognition('read_enhance_result')
+class ReadEnhanceResult(CustomRecognition):
+    def analyze(self, context, argv):
+        return read_attributes(context,argv,RESULT_ROIS,'读强化结果',result_kind)
+
+
+@AgentServer.custom_recognition('read_skill_level')
 class ReadSkillLevel(CustomRecognition):
-    def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg):
-        roi = [1047, 345, 105, 141]
-        reco = context.run_recognition(
-            "读强化格子",
-            argv.image,
-            pipeline_override={"读强化格子": {"roi": roi}},
-        )
-        等级 = str(reco.best_result.text).strip() if reco and reco.hit else "未识别"
-        记录识别("read_skill_level", {"技能等级": 等级})
-        return CustomRecognition.AnalyzeResult(
-            box=[0, 0, 1, 1],
-            detail={"技能等级": 等级},
-        )
-# ========== 识别6：通用动态识别 —— 支持多区域、单行输出、数字校验 ==========
-@AgentServer.custom_recognition("dynamic_ocr")
+    def analyze(self, context, argv):
+        value = read_retry(context,argv.image,
+                           lambda image: ocr(context,image,'读强化格子',[1047,345,105,141]),
+                           lambda text: text is not None and str(text).strip() != '')
+        return CustomRecognition.AnalyzeResult(box=[0,0,1,1], detail={'技能等级':value})
+
+
+def _digits(text, mode, default_value):
+    """Return (value, valid) for dynamic_ocr digit modes: none / strict / loose."""
+    if mode == 'strict':
+        return (int(text), True) if re.fullmatch(r'[0-9]+', text) else (None, False)
+    found = re.search(r'[0-9]+', text.replace(',', ''))
+    if mode == 'loose':
+        return (int(found.group(0)) if found else default_value), True
+    return (int(found.group(0)) if found else None), True
+
+
+def _render_colored(line):
+    """loguru renders <color> tags; the standard-library fallback prints plain text."""
+    if hasattr(logger, 'opt'):
+        logger.opt(colors=True).info(line)
+    else:
+        logger.info(re.sub(r'</?[a-zA-Z]+>', '', line))
+
+
+@AgentServer.custom_recognition('dynamic_ocr')
 class DynamicOCR(CustomRecognition):
-    """
+    """Generic multi-ROI OCR that reports readings to the UI (ported from the upstream Agent).
+
     custom_recognition_param:
-    {
-        "base_node": "读强化格子",
-        "line_formats": [
-            "掉落物A：<yellow>{A_物品名}</yellow> 数量：<cyan>{A_数量}</cyan>",
-            "掉落物C：<yellow>{C_物品名}</yellow> 数量：<cyan>{C_数量}</cyan>"
-        ],
-        "items": [
-            {"key": "A_物品名", "roi": [x, y, w, h], "digit_mode": "none"},
-            {"key": "A_数量",   "roi": [x, y, w, h], "digit_mode": "strict"},
-            {"key": "C_物品名", "roi": [x, y, w, h], "digit_mode": "none"},
-            {"key": "C_数量",   "roi": [x, y, w, h], "digit_mode": "strict"}
-        ]
-    }
-
-    line_formats:
-    - 数组，每个元素是一条输出模板。
-    - 每条模板独立判断：它引用的所有 {key} 都 valid 才输出这一行。
-    - 支持 loguru 颜色标记，用 logger.opt(colors=True) 渲染。
-    - 为空数组或不写时，退化为逐项输出 valid 的 item。
-
-    items:
-    - key 必须全局唯一，建议用前缀区分不同目标（A_、C_ 等）。
-    - digit_mode: none / strict / loose。
-
-    detail 返回：
-    {
-        "texts":  {"A_物品名": "金币", "A_数量": "5", "C_物品名": "经验", "C_数量": "10"},
-        "values": {"A_数量": 5, "C_数量": 10},
-        "valid":  {"A_物品名": true, "A_数量": true, "C_物品名": true, "C_数量": true}
-    }
+      base_node: OCR node used for every item (default 读强化格子)
+      items: [{key, roi, digit_mode: none|strict|loose, expected?, threshold?, recognition?,
+               base_node?, default_value?, return_text?, from_cache?, cache_key?}]
+      line_formats: ["text {key} ..."]  each line is printed only when all referenced keys are valid
+      save_keys: keys whose valid text is cached for later from_cache reads
+      silent: true to skip UI output
+    detail: {"texts": {...}, "values": {...}, "valid": {...}}
     """
-
-    def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg):
-        param_dict = json.loads(argv.custom_recognition_param) if argv.custom_recognition_param else {}
-        default_base = param_dict.get("base_node", "读强化格子")
-        items = param_dict.get("items", [])
-        line_formats = param_dict.get("line_formats", [])
-        save_keys = param_dict.get("save_keys", [])
-        silent = param_dict.get("silent", False)
-
+    def analyze(self, context, argv):
+        raw = argv.custom_recognition_param
+        try:
+            param = json.loads(raw) if isinstance(raw, str) and raw else (raw or {})
+        except (TypeError, ValueError):
+            param = {}
+        items = param.get('items', [])
         if not items:
-            logger.warning("dynamic_ocr: 未提供识别区域 items")
-            return CustomRecognition.AnalyzeResult(
-                box=None,
-                detail={"texts": {}, "values": {}, "valid": {}},
-            )
-
-        文本结果 = {}
-        数值结果 = {}
-        有效 = {}
-
+            logger.warning('dynamic_ocr: 未提供识别区域 items')
+            return CustomRecognition.AnalyzeResult(box=None, detail={'texts': {}, 'values': {}, 'valid': {}})
+        default_base = param.get('base_node', '读强化格子')
+        texts, values, valid = {}, {}, {}
         for i, item in enumerate(items):
-            key = item.get("key", f"区域{i + 1}")
-            roi = item.get("roi")
-            base_node = item.get("base_node", default_base)
-            default_value = item.get("default_value", 0)
-            digit_mode = item.get("digit_mode", "none")
-
+            key = item.get('key', f'区域{i + 1}')
+            roi = item.get('roi')
+            mode = item.get('digit_mode', 'none')
+            default_value = item.get('default_value', 0)
             if not roi:
-                文本结果[key] = "<未提供ROI>"
-                有效[key] = False
+                texts[key], valid[key] = '<未提供ROI>', False
                 continue
-
-            override = {"roi": roi}
-            if "expected" in item:
-                override["expected"] = item["expected"]
-            if "threshold" in item:
-                override["threshold"] = item["threshold"]
-            if "recognition" in item:
-                override["recognition"] = item["recognition"]
-
-            # ---- 缓存优先 ----
-            from_cache = item.get("from_cache", False)
-            cache_key = item.get("cache_key", key)
-            if from_cache:
-                缓存值 = st.取识别缓存(cache_key)
-                if 缓存值:
-                    文字 = 缓存值
-                    文本结果[key] = 文字
-                    if digit_mode == "strict":
-                        if re.fullmatch(r"[0-9]+", 文字):
-                            数值结果[key] = int(文字)
-                            有效[key] = True
-                        else:
-                            有效[key] = False
-                    elif digit_mode == "loose":
-                        数字匹配 = re.search(r"[0-9]+", 文字.replace(",", ""))
-                        数值结果[key] = int(数字匹配.group(0)) if 数字匹配 else default_value
-                        有效[key] = True
-                    else:
-                        有效[key] = True
-                        数字匹配 = re.search(r"[0-9]+", 文字.replace(",", ""))
-                        if 数字匹配:
-                            数值结果[key] = int(数字匹配.group(0))
+            text = st.取识别缓存(item.get('cache_key', key)) if item.get('from_cache', False) else ''
+            if not text:
+                base_node = item.get('base_node', default_base)
+                override = {'roi': roi}
+                for field in ('expected', 'threshold', 'recognition'):
+                    if field in item:
+                        override[field] = item[field]
+                reco = context.run_recognition(base_node, argv.image, pipeline_override={base_node: override})
+                if not reco or not reco.hit or reco.best_result is None:
+                    texts[key], valid[key] = '<未命中>', False
                     continue
-
-            reco = context.run_recognition(
-                base_node,
-                argv.image,
-                pipeline_override={base_node: override},
-            )
-
-            if reco is not None and reco.hit:
-                文字 = str(reco.best_result.text).strip()
-                文本结果[key] = 文字
-
-                if digit_mode == "strict":
-                    if re.fullmatch(r"[0-9]+", 文字):
-                        数值结果[key] = int(文字)
-                        有效[key] = True
-                    else:
-                        有效[key] = False
-
-                elif digit_mode == "loose":
-                    数字匹配 = re.search(r"[0-9]+", 文字.replace(",", ""))
-                    if 数字匹配:
-                        数值结果[key] = int(数字匹配.group(0))
-                    else:
-                        数值结果[key] = default_value
-                    有效[key] = True
-
-                else:  # none
-                    有效[key] = True
-                    数字匹配 = re.search(r"[0-9]+", 文字.replace(",", ""))
-                    if 数字匹配:
-                        数值结果[key] = int(数字匹配.group(0))
-
-            else:
-                文本结果[key] = "<未命中>"
-                有效[key] = False
-
-        # ---- 输出到 UI ----
-        if not silent:
+                text = str(getattr(reco.best_result, 'text', '')).strip()
+            texts[key] = text
+            value, valid[key] = _digits(text, mode, default_value)
+            if value is not None:
+                values[key] = value
+        if not param.get('silent', False):
+            line_formats = param.get('line_formats', [])
             if line_formats:
-                for fmt in line_formats:
-                    引用key = re.findall(r"\{([^{}]+)\}", fmt)
-                    # 引用到的 key 全部 valid 才输出这一行
-                    if not 引用key or all(有效.get(k, False) for k in 引用key):
-                        行 = fmt
-                        for k in 引用key:
-                            行 = 行.replace("{" + k + "}", str(文本结果.get(k, "")))
-                        logger.opt(colors=True).info(行)
-                    # 否则这一行不输出，其他行不受影响
+                for line in line_formats:
+                    keys = re.findall(r'\{([^{}]+)\}', line)
+                    if not keys or all(valid.get(k, False) for k in keys):
+                        for k in keys:
+                            line = line.replace('{' + k + '}', str(texts.get(k, '')))
+                        _render_colored(line)
             else:
                 for i, item in enumerate(items):
-                    key = item.get("key", f"区域{i + 1}")
-                    if 有效.get(key, False):
-                        return_text = item.get("return_text", "{key}：").replace("{key}", key)
-                        logger.info(f"{return_text}{文本结果[key]}")
-
-        记录识别("dynamic_ocr", {"texts": 文本结果, "values": 数值结果, "valid": 有效})
-
-        # ---- 把指定 key 写入缓存，供后续 from_cache 使用 ----
-        if save_keys:
-            for k in save_keys:
-                if 有效.get(k, False) and k in 文本结果:
-                    st.存识别缓存(k, 文本结果[k])
-
-        return CustomRecognition.AnalyzeResult(
-            box=[0, 0, 1, 1],
-            detail={
-                "texts": 文本结果,
-                "values": 数值结果,
-                "valid": 有效,
-            },
-        )
+                    key = item.get('key', f'区域{i + 1}')
+                    if valid.get(key, False):
+                        label = item.get('return_text', '{key}：').replace('{key}', key)
+                        logger.info(f'{label}{texts[key]}')
+        logger.debug(f'dynamic_ocr: texts={texts} values={values} valid={valid}')
+        for k in param.get('save_keys', []):
+            if valid.get(k, False) and k in texts:
+                st.存识别缓存(k, texts[k])
+        return CustomRecognition.AnalyzeResult(box=[0, 0, 1, 1], detail={'texts': texts, 'values': values, 'valid': valid})
