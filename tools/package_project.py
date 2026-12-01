@@ -51,7 +51,9 @@ def _assemble_into(root, version, os_name, arch, variant, output):
         frontend=next((source/name for name in names if (source/name).exists()),source/names[0])
         required_paths.append(frontend)
     elif variant=='mxu':
-        frontend=root/'MXU'/('mxu.exe' if os_name=='win' else 'mxu')
+        # MXU ships mxu.exe on Windows, a bare binary on Linux and mxu.app on macOS.
+        names=['mxu.exe'] if os_name=='win' else ['mxu.app','mxu'] if os_name=='macos' else ['mxu']
+        frontend=next((root/'MXU'/name for name in names if (root/'MXU'/name).exists()),root/'MXU'/names[0])
         required_paths.append(frontend)
     if variant == 'mfaa':
         required_paths.append(native/'plugins')
@@ -90,7 +92,11 @@ def _assemble_into(root, version, os_name, arch, variant, output):
         installed=output/frontend.name
         installed.rename(output/('MRA.exe' if os_name=='win' else 'MRA.app' if frontend.suffix=='.app' else 'MRA'))
     elif variant=='mxu':
-        shutil.copy2(frontend,output/('MRA.exe' if os_name=='win' else 'MRA'))
+        if frontend.is_dir():
+            # The bundle sits next to interface.json; MXU then uses the bundle's parent as project dir.
+            shutil.copytree(frontend,output/'MRA.app',symlinks=True)
+        else:
+            shutil.copy2(frontend,output/('MRA.exe' if os_name=='win' else 'MRA'))
     return output
 
 

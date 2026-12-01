@@ -66,6 +66,19 @@ class PackagingTests(unittest.TestCase):
                             self.assertEqual((out/'libs/MaaAgentBinary/adb-agent').read_text(),'fixture')
                         if variant!='cli':self.assertTrue((out/('MRA.exe' if os_name=='win' else 'MRA')).exists())
 
+    def test_macos_mxu_app_bundle_is_packaged(self):
+        self.seed()
+        (self.root/'MXU/mxu').unlink()
+        self.file('MXU/mxu.app/Contents/MacOS/mxu')
+        self.file('MXU/mxu.app/Contents/Info.plist')
+        for arch in ['x86_64','aarch64']:
+            with self.subTest(arch=arch):
+                out=assemble(self.root,'v1','macos',arch,'mxu')
+                self.assertTrue((out/'MRA.app/Contents/MacOS/mxu').exists())
+                self.assertTrue((out/'MRA.app/Contents/Info.plist').exists())
+                self.assertTrue((out/'interface.json').exists())
+        with self.assertRaises(FileNotFoundError):assemble(self.root,'v1','linux','x86_64','mxu')
+
     def test_missing_runtime_fails_before_output_is_created(self):
         self.seed()
         (self.root/'python-embed/python.exe').unlink()
