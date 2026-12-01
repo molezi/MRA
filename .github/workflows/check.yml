@@ -29,7 +29,7 @@ jobs:
   versions:
     runs-on: ubuntu-latest
     outputs:
-      matrix: ${{ steps.versions.outputs.check_versions }}
+      maafw: ${{ steps.versions.outputs.maafw }}
     steps:
       - uses: actions/checkout@v4
       - id: versions
@@ -37,10 +37,6 @@ jobs:
 
   resource:
     needs: versions
-    strategy:
-      fail-fast: false
-      matrix:
-        maafw: ${{ fromJSON(needs.versions.outputs.matrix) }}
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +47,7 @@ jobs:
       - name: Install maafw
         run: |
             python -m pip install --upgrade pip
-            python -m pip install "MaaFw==${{ matrix.maafw }}"
+            python -m pip install "MaaFw==${{ needs.versions.outputs.maafw }}"
 
       - name: Check Resource
         run: |

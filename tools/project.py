@@ -58,4 +58,3 @@ if __name__ == '__main__':
     # KEY=value output is shared by desktop Actions jobs.
     for key, value in config().items():
         print(f'{key}={value}')
-    print('check_versions=' + json.dumps([config()['maafw'], config()['legacy_maafw']]))
