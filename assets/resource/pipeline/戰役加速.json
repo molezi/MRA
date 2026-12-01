@@ -1,0 +1,37 @@
+{
+    "战役跳过索敌": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "next": [
+            "战役重置识别器"
+        ]
+    }
+}

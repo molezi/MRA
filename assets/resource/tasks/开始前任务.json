@@ -7,7 +7,74 @@
             "description": "用于打开游戏，领取登录奖励等<br><span style=\"color: red;\">请将本任务放在所有任务之前</span>",
             "option": [
                 "切换区服"
-            ]
+            ],
+            "pipeline_override": {
+                "开始唤醒": {
+                    "post_delay": 500,
+                    "post_wait_freezes": 0
+                },
+                "打开游戏": {
+                    "rate_limit": 500
+                },
+                "开始退出": {
+                    "post_delay": 300,
+                    "post_wait_freezes": 400,
+                    "rate_limit": 250
+                },
+                "进入游戏前": {
+                    "post_delay": 400,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 300
+                },
+                "进入游戏": {
+                    "post_delay": 300,
+                    "post_wait_freezes": 400,
+                    "rate_limit": 300
+                },
+                "主界面": {
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 250
+                },
+                "退出主界面": {
+                    "post_delay": 250,
+                    "post_wait_freezes": 500,
+                    "rate_limit": 250
+                },
+                "退出公告": {
+                    "post_delay": 200,
+                    "post_wait_freezes": 400,
+                    "rate_limit": 250
+                },
+                "登录奖励": {
+                    "post_delay": 400,
+                    "post_wait_freezes": 500,
+                    "rate_limit": 250
+                },
+                "确认领取登录奖励": {
+                    "post_delay": 250,
+                    "post_wait_freezes": 400,
+                    "rate_limit": 250
+                },
+                "小长春的赠礼": {
+                    "post_delay": 250,
+                    "post_wait_freezes": 400,
+                    "rate_limit": 250
+                },
+                "确认领取小长春的赠礼": {
+                    "post_delay": 250,
+                    "post_wait_freezes": 400,
+                    "rate_limit": 250
+                },
+                "关闭小长春的赠礼": {
+                    "post_delay": 250,
+                    "post_wait_freezes": 400,
+                    "rate_limit": 250
+                },
+                "结束开始唤醒": {
+                    "rate_limit": 250
+                }
+            }
         }
     ],
     "option": {

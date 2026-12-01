@@ -1028,6 +1028,23 @@
                             ]
                         }
                     }
+                },
+                {
+                    "name": "战利品达40开启战利品加成",
+                    "pipeline_override": {
+                        "启用军阶buff": {
+                            "enabled": false
+                        },
+                        "关闭军阶buff": {
+                            "enabled": false
+                        },
+                        "战利品40检测": {
+                            "enabled": true
+                        },
+                        "战利品未满40检测": {
+                            "enabled": true
+                        }
+                    }
                 }
             ]
         },

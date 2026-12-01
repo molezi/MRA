@@ -1,0 +1,434 @@
+{
+    "演习跳过索敌": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "next": [
+            "演习重置识别器"
+        ]
+    },
+    "演习跳过索敌1": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "next": [
+            "演习重置识别器1"
+        ]
+    },
+    "演习跳过索敌2": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "next": [
+            "演习重置识别器2"
+        ]
+    },
+    "演习跳过索敌3": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "next": [
+            "演习重置识别器3"
+        ]
+    },
+    "演习跳过索敌4": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "next": [
+            "演习重置识别器4"
+        ]
+    },
+    "演习已挑战关闭": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "挑战结果",
+                "roi": [
+                    940,
+                    490,
+                    280,
+                    70
+                ]
+            }
+        },
+        "post_wait_freezes": 0,
+        "post_delay": 0,
+        "rate_limit": 200,
+        "next": [
+            "[JumpBack]重新连接",
+            "演习关闭"
+        ]
+    },
+    "演习已挑战关闭1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "挑战结果",
+                "roi": [
+                    940,
+                    490,
+                    280,
+                    70
+                ]
+            }
+        },
+        "post_wait_freezes": 0,
+        "post_delay": 0,
+        "rate_limit": 200,
+        "next": [
+            "[JumpBack]重新连接",
+            "演习关闭1"
+        ]
+    },
+    "演习已挑战关闭2": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "挑战结果",
+                "roi": [
+                    940,
+                    490,
+                    280,
+                    70
+                ]
+            }
+        },
+        "post_wait_freezes": 0,
+        "post_delay": 0,
+        "rate_limit": 200,
+        "next": [
+            "[JumpBack]重新连接",
+            "演习关闭2"
+        ]
+    },
+    "演习已挑战关闭3": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "挑战结果",
+                "roi": [
+                    940,
+                    490,
+                    280,
+                    70
+                ]
+            }
+        },
+        "post_wait_freezes": 0,
+        "post_delay": 0,
+        "rate_limit": 200,
+        "next": [
+            "[JumpBack]重新连接",
+            "演习关闭3"
+        ]
+    },
+    "演习已挑战关闭4": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "挑战结果",
+                "roi": [
+                    940,
+                    490,
+                    280,
+                    70
+                ]
+            }
+        },
+        "post_wait_freezes": 0,
+        "post_delay": 0,
+        "rate_limit": 200,
+        "next": [
+            "[JumpBack]重新连接",
+            "演习关闭已挑战顶部"
+        ]
+    },
+    "演习关闭已挑战顶部": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/关闭演习.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 0,
+        "post_delay": 250,
+        "rate_limit": 200,
+        "next": [
+            "[JumpBack]重新连接",
+            "演习退出"
+        ]
+    },
+    "演习关闭残留弹窗": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/关闭演习.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 0,
+        "post_delay": 250,
+        "rate_limit": 200
+    },
+    "演习进入编队界面": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "next": [
+            "[JumpBack]重新连接",
+            "[JumpBack]演习编队",
+            "[JumpBack]演习自动补给",
+            "演习开始出征"
+        ]
+    },
+    "演习进入编队界面1": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "next": [
+            "[JumpBack]重新连接",
+            "[JumpBack]演习编队",
+            "[JumpBack]演习自动补给",
+            "演习开始出征1"
+        ]
+    },
+    "演习进入编队界面2": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "next": [
+            "[JumpBack]重新连接",
+            "[JumpBack]演习编队",
+            "[JumpBack]演习自动补给",
+            "演习开始出征2"
+        ]
+    },
+    "演习进入编队界面3": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "next": [
+            "[JumpBack]重新连接",
+            "[JumpBack]演习编队",
+            "[JumpBack]演习自动补给",
+            "演习开始出征3"
+        ]
+    },
+    "演习进入编队界面4": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "next": [
+            "[JumpBack]重新连接",
+            "[JumpBack]演习编队",
+            "[JumpBack]演习自动补给",
+            "演习开始出征4"
+        ]
+    }
+}

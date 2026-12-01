@@ -14,7 +14,9 @@
         "on_error": [],
         "pre_delay": 0,
         "post_delay": 0,
-        "post_wait_freezes": 0
+        "post_wait_freezes": 0,
+        "repeat": 3,
+        "repeat_delay": 120
     },
     "任务出错": {
         "action": "StopTask",
@@ -62,7 +64,9 @@
         ],
         "green_mask": true,
         "action": "Click",
-        "post_delay": 3000
+        "post_delay": 300,
+        "post_wait_freezes": 500,
+        "rate_limit": 250
     },
     "节点1阵型": {
         "recognition": {
@@ -503,7 +507,8 @@
             "无动作结束"
         ],
         "post_wait_freezes": 0,
-        "post_delay": 1000
+        "post_delay": 150,
+        "rate_limit": 200
     },
     "节点2识别阵型": {
         "recognition": {
@@ -530,7 +535,8 @@
             "无动作结束"
         ],
         "post_wait_freezes": 0,
-        "post_delay": 1000
+        "post_delay": 150,
+        "rate_limit": 200
     },
     "节点3识别阵型": {
         "recognition": {
@@ -557,7 +563,8 @@
             "无动作结束"
         ],
         "post_wait_freezes": 0,
-        "post_delay": 1000
+        "post_delay": 150,
+        "rate_limit": 200
     },
     "节点4识别阵型": {
         "recognition": {
@@ -584,7 +591,8 @@
             "无动作结束"
         ],
         "post_wait_freezes": 0,
-        "post_delay": 1000
+        "post_delay": 150,
+        "rate_limit": 200
     },
     "节点5识别阵型": {
         "recognition": {
@@ -611,7 +619,8 @@
             "无动作结束"
         ],
         "post_wait_freezes": 0,
-        "post_delay": 1000
+        "post_delay": 150,
+        "rate_limit": 200
     },
     "节点6识别阵型": {
         "recognition": {
@@ -638,7 +647,8 @@
             "无动作结束"
         ],
         "post_wait_freezes": 0,
-        "post_delay": 1000
+        "post_delay": 150,
+        "rate_limit": 200
     },
     "最终阵型": {
         "recognition": {
@@ -848,32 +858,37 @@
         "recognition": "TemplateMatch",
         "template": "通用/领取奖励.png",
         "action": "Click",
-        "post_delay": 5000,
+        "post_delay": 400,
         "next": [
             "[JumpBack]重新连接",
             "确认领取奖励",
             "领奖舰船"
-        ]
+        ],
+        "post_wait_freezes": 500,
+        "rate_limit": 250
     },
     "确认领取奖励": {
         "recognition": "TemplateMatch",
         "template": "通用/确认.png",
-        "post_delay": 5000,
+        "post_delay": 300,
         "action": "Click",
         "next": [
             "[JumpBack]重新连接",
             "无动作结束"
-        ]
+        ],
+        "post_wait_freezes": 400,
+        "rate_limit": 250
     },
     "领奖舰船": {
         "action": "Click",
         "target": "领取奖励",
-        "post_delay": 5000,
+        "post_delay": 400,
         "next": [
             "[JumpBack]重新连接",
             "确认领取奖励",
             "无动作结束"
-        ]
+        ],
+        "post_wait_freezes": 500
     },
     "远程打击确认": {
         "recognition": {
@@ -917,7 +932,10 @@
         "next": [
             "识别战斗优劣",
             "无动作结束"
-        ]
+        ],
+        "post_wait_freezes": 0,
+        "post_delay": 0,
+        "rate_limit": 350
     },
     "识别战斗优劣": {
         "recognition": "Custom",
@@ -1015,6 +1033,8 @@
             "[JumpBack]重新连接",
             "无限战斗捞船检测",
             "无限战斗胖次检测",
+            "[JumpBack]战利品40检测",
+            "[JumpBack]战利品未满40检测",
             "检查远征",
             "开始导航"
         ],

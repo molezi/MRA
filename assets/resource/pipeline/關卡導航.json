@@ -111,6 +111,7 @@
         "post_wait_freezes": 0,
         "on_error": [
             "战斗大破回港",
+            "战斗SL",
             "任务出错"
         ]
     },
@@ -130,7 +131,8 @@
         "next": [
             "[JumpBack]重新连接",
             "找关卡"
-        ]
+        ],
+        "rate_limit": 200
     },
     "第二章": {
         "recognition": "OCR",
@@ -145,7 +147,8 @@
         "next": [
             "[JumpBack]重新连接",
             "找关卡"
-        ]
+        ],
+        "rate_limit": 200
     },
     "第三章": {
         "recognition": "OCR",
@@ -160,7 +163,8 @@
         "next": [
             "[JumpBack]重新连接",
             "找关卡"
-        ]
+        ],
+        "rate_limit": 200
     },
     "第四章": {
         "recognition": "OCR",
@@ -175,7 +179,8 @@
         "next": [
             "[JumpBack]重新连接",
             "找关卡"
-        ]
+        ],
+        "rate_limit": 200
     },
     "第五章": {
         "recognition": "OCR",
@@ -190,7 +195,8 @@
         "next": [
             "[JumpBack]重新连接",
             "找关卡"
-        ]
+        ],
+        "rate_limit": 200
     },
     "第六章": {
         "recognition": "OCR",
@@ -205,7 +211,8 @@
         "next": [
             "[JumpBack]重新连接",
             "找关卡"
-        ]
+        ],
+        "rate_limit": 200
     },
     "第七章": {
         "recognition": "OCR",
@@ -220,7 +227,8 @@
         "next": [
             "[JumpBack]重新连接",
             "找关卡"
-        ]
+        ],
+        "rate_limit": 200
     },
     "第八章": {
         "recognition": "OCR",
@@ -235,7 +243,8 @@
         "next": [
             "[JumpBack]重新连接",
             "找关卡"
-        ]
+        ],
+        "rate_limit": 200
     },
     "第九章": {
         "recognition": "OCR",
@@ -250,7 +259,8 @@
         "next": [
             "[JumpBack]重新连接",
             "找关卡"
-        ]
+        ],
+        "rate_limit": 200
     },
     "第十章": {
         "recognition": "OCR",
@@ -265,7 +275,8 @@
         "next": [
             "[JumpBack]重新连接",
             "找关卡"
-        ]
+        ],
+        "rate_limit": 200
     },
     "1到2": {
         "recognition": "OCR",

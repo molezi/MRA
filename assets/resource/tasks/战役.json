@@ -11,7 +11,64 @@
                 "战役选择阵型",
                 "战役大破/中破舰船处理",
                 "战役打完次数"
-            ]
+            ],
+            "pipeline_override": {
+                "选择战役": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200
+                },
+                "战役确认": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200
+                },
+                "战役开始出征": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "战役跳过索敌"
+                    ]
+                },
+                "战役开始战斗": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200,
+                    "roi": [
+                        1020,
+                        610,
+                        250,
+                        100
+                    ]
+                },
+                "战役阵型": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200
+                },
+                "战役点击继续": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "战役再点继续": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "战役次数": {
+                    "post_wait_freezes": 0,
+                    "rate_limit": 200
+                }
+            }
         }
     ],
     "option": {

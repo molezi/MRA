@@ -9,7 +9,380 @@
                 "演习编队",
                 "演习选择阵型",
                 "演习刷新策略"
-            ]
+            ],
+            "pipeline_override": {
+                "演习开始出征": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习跳过索敌"
+                    ]
+                },
+                "演习开始出征1": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习跳过索敌1"
+                    ]
+                },
+                "演习开始出征2": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习跳过索敌2"
+                    ]
+                },
+                "演习开始出征3": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习跳过索敌3"
+                    ]
+                },
+                "演习开始出征4": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ],
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习跳过索敌4"
+                    ]
+                },
+                "演习开始战斗": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200,
+                    "roi": [
+                        1020,
+                        610,
+                        250,
+                        100
+                    ]
+                },
+                "演习阵型": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 200,
+                    "rate_limit": 200
+                },
+                "演习点击继续": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "演习点击继续1": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "演习点击继续2": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "演习点击继续3": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "演习点击继续4": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "演习再点继续": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "演习再点继续1": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "演习再点继续2": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "演习再点继续3": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "演习再点继续4": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 150,
+                    "rate_limit": 150
+                },
+                "演习结束": {
+                    "post_wait_freezes": 600,
+                    "post_delay": 500,
+                    "rate_limit": 200,
+                    "roi": [
+                        160,
+                        0,
+                        160,
+                        75
+                    ],
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "[JumpBack]演习关闭残留弹窗",
+                        "演习向下滑"
+                    ]
+                },
+                "演习结束1": {
+                    "post_wait_freezes": 600,
+                    "post_delay": 500,
+                    "rate_limit": 200,
+                    "roi": [
+                        160,
+                        0,
+                        160,
+                        75
+                    ],
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "[JumpBack]演习关闭残留弹窗",
+                        "演习向下滑1"
+                    ]
+                },
+                "演习结束2": {
+                    "post_wait_freezes": 600,
+                    "post_delay": 500,
+                    "rate_limit": 200,
+                    "roi": [
+                        160,
+                        0,
+                        160,
+                        75
+                    ],
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "[JumpBack]演习关闭残留弹窗",
+                        "演习向下滑2"
+                    ]
+                },
+                "演习结束3": {
+                    "post_wait_freezes": 600,
+                    "post_delay": 500,
+                    "rate_limit": 200,
+                    "roi": [
+                        160,
+                        0,
+                        160,
+                        75
+                    ],
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "[JumpBack]演习关闭残留弹窗",
+                        "演习向下滑3"
+                    ]
+                },
+                "演习结束4": {
+                    "post_wait_freezes": 600,
+                    "post_delay": 500,
+                    "rate_limit": 200,
+                    "roi": [
+                        160,
+                        0,
+                        160,
+                        75
+                    ],
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "[JumpBack]演习关闭残留弹窗",
+                        "演习退出"
+                    ]
+                },
+                "演习挑战": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 250,
+                    "rate_limit": 200,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习已挑战关闭",
+                        "演习识别舰船",
+                        "演习开始挑战"
+                    ]
+                },
+                "演习刷新失败1": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 250,
+                    "rate_limit": 200,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习已挑战关闭1",
+                        "演习识别舰船1",
+                        "演习开始挑战1"
+                    ]
+                },
+                "演习刷新失败2": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 250,
+                    "rate_limit": 200,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习已挑战关闭2",
+                        "演习识别舰船2",
+                        "演习开始挑战2"
+                    ]
+                },
+                "演习刷新失败3": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 250,
+                    "rate_limit": 200,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习已挑战关闭3",
+                        "演习识别舰船3",
+                        "演习开始挑战3"
+                    ]
+                },
+                "演习挑战2": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 250,
+                    "rate_limit": 200,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习已挑战关闭4",
+                        "演习开始挑战4"
+                    ]
+                },
+                "演习开始挑战": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 250,
+                    "rate_limit": 150,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习进入编队界面"
+                    ]
+                },
+                "演习开始挑战1": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 250,
+                    "rate_limit": 150,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习进入编队界面1"
+                    ]
+                },
+                "演习开始挑战2": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 250,
+                    "rate_limit": 150,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习进入编队界面2"
+                    ]
+                },
+                "演习开始挑战3": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 250,
+                    "rate_limit": 150,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习进入编队界面3"
+                    ]
+                },
+                "演习开始挑战4": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 250,
+                    "rate_limit": 150,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "演习进入编队界面4"
+                    ]
+                },
+                "演习向下滑": {
+                    "post_wait_freezes": 450,
+                    "post_delay": 200,
+                    "rate_limit": 200
+                },
+                "演习向下滑1": {
+                    "post_wait_freezes": 450,
+                    "post_delay": 200,
+                    "rate_limit": 200
+                },
+                "演习向下滑2": {
+                    "post_wait_freezes": 450,
+                    "post_delay": 200,
+                    "rate_limit": 200
+                },
+                "演习向下滑3": {
+                    "post_wait_freezes": 450,
+                    "post_delay": 200,
+                    "rate_limit": 200
+                },
+                "演习向上滑": {
+                    "post_wait_freezes": 450,
+                    "post_delay": 200,
+                    "rate_limit": 200
+                },
+                "演习自动补给": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 300,
+                    "rate_limit": 150,
+                    "roi": [
+                        30,
+                        640,
+                        80,
+                        65
+                    ]
+                },
+                "自动演习": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 300,
+                    "rate_limit": 200
+                },
+                "点击演习": {
+                    "post_wait_freezes": 250,
+                    "post_delay": 300,
+                    "rate_limit": 200
+                },
+                "演习编队": {
+                    "post_wait_freezes": 0,
+                    "post_delay": 300,
+                    "rate_limit": 200
+                }
+            }
         }
     ],
     "option": {
