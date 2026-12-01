@@ -100,5 +100,808 @@
         "on_error": [
             "任务出错"
         ]
+    },
+    "决战前进点补点": {
+        "recognition": "TemplateMatch",
+        "template": "决战/前进点1.png",
+        "roi": [
+            155,
+            247,
+            981,
+            173
+        ],
+        "order_by": "Score",
+        "threshold": 0.95,
+        "action": "Click",
+        "pre_delay": 200,
+        "post_delay": 250,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战确认前进点"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战进入编队已离页": {
+        "recognition": "OCR",
+        "expected": "开始出征",
+        "roi": [
+            985,
+            629,
+            259,
+            82
+        ],
+        "pre_delay": 0,
+        "post_delay": 250,
+        "post_wait_freezes": 0
+    },
+    "决战进入编队遇弹窗": {
+        "recognition": "OCR",
+        "expected": [
+            "战备舰队获取",
+            "请选择前进点"
+        ],
+        "roi": [
+            450,
+            20,
+            400,
+            530
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0
+    },
+    "决战招募窗口已关闭": {
+        "recognition": "OCR",
+        "expected": "战备舰队获取",
+        "roi": [
+            450,
+            20,
+            400,
+            100
+        ],
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0
+    },
+    "战备舰队获取确定补点": {
+        "recognition": "TemplateMatch",
+        "template": "决战/战备舰队获取确定.png",
+        "action": "Click",
+        "pre_delay": 200,
+        "post_delay": 300,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战招募窗口已关闭"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "关闭招募补点": {
+        "recognition": "OCR",
+        "expected": "关闭",
+        "action": "Click",
+        "pre_delay": 200,
+        "post_delay": 300,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战招募窗口已关闭"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战前进点窗口已关闭": {
+        "recognition": "OCR",
+        "expected": "请选择前进点",
+        "roi": [
+            569,
+            493,
+            139,
+            39
+        ],
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0
+    },
+    "决战确认前进点补点": {
+        "recognition": "TemplateMatch",
+        "template": "决战/前进点确认.png",
+        "action": "Click",
+        "pre_delay": 200,
+        "post_delay": 300,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战前进点窗口已关闭"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战进入编队补点": {
+        "recognition": "TemplateMatch",
+        "template": "决战/决战编队.png",
+        "roi": [
+            840,
+            610,
+            220,
+            100
+        ],
+        "action": "Click",
+        "pre_delay": 200,
+        "post_delay": 300,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战进入编队已离页",
+            "决战进入编队遇弹窗"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战添加舰船已离页": {
+        "recognition": "TemplateMatch",
+        "template": "战斗/添加舰船.png",
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战优先添加",
+            "决战次级添加",
+            "决战退出添加"
+        ]
+    },
+    "决战添加舰船补点": {
+        "recognition": "TemplateMatch",
+        "template": "战斗/添加舰船.png",
+        "action": "Click",
+        "pre_delay": 200,
+        "post_delay": 250,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战添加舰船已离页"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战添加舰船2已离页": {
+        "recognition": "TemplateMatch",
+        "template": "战斗/添加舰船.png",
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战添加舰船3"
+        ]
+    },
+    "决战添加舰船2补点": {
+        "recognition": "TemplateMatch",
+        "template": "战斗/添加舰船.png",
+        "action": "Click",
+        "pre_delay": 200,
+        "post_delay": 250,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战添加舰船2已离页"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战添加舰船BOSS已离页": {
+        "recognition": "TemplateMatch",
+        "template": "战斗/添加舰船.png",
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战优先添加BOSS",
+            "决战次级添加BOSS",
+            "决战退出添加BOSS"
+        ]
+    },
+    "决战添加舰船BOSS补点": {
+        "recognition": "TemplateMatch",
+        "template": "战斗/添加舰船.png",
+        "action": "Click",
+        "pre_delay": 200,
+        "post_delay": 250,
+        "post_wait_freezes": 0,
+        "rate_limit": 150,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战添加舰船BOSS已离页"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战跳过索敌": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 120000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战阵型",
+            "决战点击继续",
+            "[JumpBack]决战开始战斗",
+            "[JumpBack]决战追击"
+        ]
+    },
+    "决战开始出征补点": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 200,
+        "post_delay": 200,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战跳过索敌"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战跳过索敌2": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 120000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战阵型2",
+            "决战点击继续2",
+            "[JumpBack]决战开始战斗",
+            "[JumpBack]决战追击"
+        ]
+    },
+    "决战开始出征补点2": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 200,
+        "post_delay": 200,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战跳过索敌2"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战跳过索敌3": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 120000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战阵型3",
+            "决战点击继续3",
+            "[JumpBack]决战开始战斗",
+            "[JumpBack]决战追击"
+        ]
+    },
+    "决战开始出征补点3": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 200,
+        "post_delay": 200,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战跳过索敌3"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战跳过索敌4": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 120000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战阵型4",
+            "决战点击继续4",
+            "[JumpBack]决战开始战斗",
+            "[JumpBack]决战追击"
+        ]
+    },
+    "决战开始出征补点4": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 200,
+        "post_delay": 200,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战跳过索敌4"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战跳过索敌BOSS": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 120000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战阵型BOSS",
+            "决战点击继续BOSS",
+            "[JumpBack]决战开始战斗",
+            "[JumpBack]决战追击"
+        ]
+    },
+    "决战开始出征补点BOSS": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 200,
+        "post_delay": 200,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战跳过索敌BOSS"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战跳过索敌BOSS2": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 120000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战阵型BOSS2",
+            "决战点击继续BOSS2",
+            "[JumpBack]决战开始战斗",
+            "[JumpBack]决战追击"
+        ]
+    },
+    "决战开始出征补点BOSS2": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 200,
+        "post_delay": 200,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战跳过索敌BOSS2"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战跳过索敌BOSS3": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 120000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战阵型BOSS3",
+            "决战点击继续BOSS3",
+            "[JumpBack]决战开始战斗",
+            "[JumpBack]决战追击"
+        ]
+    },
+    "决战开始出征补点BOSS3": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 200,
+        "post_delay": 200,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战跳过索敌BOSS3"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
+    },
+    "决战跳过索敌BOSS4": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "inverse": true,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    550,
+                    15,
+                    180,
+                    40
+                ]
+            }
+        },
+        "pre_delay": 300,
+        "repeat": 5,
+        "repeat_delay": 250,
+        "post_delay": 150,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 120000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战阵型BOSS4",
+            "决战点击继续BOSS4",
+            "[JumpBack]决战开始战斗",
+            "[JumpBack]决战追击"
+        ]
+    },
+    "决战开始出征补点BOSS4": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png",
+                "roi": [
+                    980,
+                    610,
+                    290,
+                    100
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 200,
+        "post_delay": 200,
+        "post_wait_freezes": 0,
+        "rate_limit": 200,
+        "timeout": 20000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战跳过索敌BOSS4"
+        ],
+        "on_error": [
+            "任务出错"
+        ]
     }
 }

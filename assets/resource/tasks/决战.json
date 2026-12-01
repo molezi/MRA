@@ -17,7 +17,7 @@
             "pipeline_override": {
                 "决战开始出征": {
                     "pre_delay": 0,
-                    "post_delay": 100,
+                    "post_delay": 150,
                     "post_wait_freezes": 0,
                     "roi": [
                         980,
@@ -25,7 +25,17 @@
                         290,
                         100
                     ],
-                    "rate_limit": 200
+                    "rate_limit": 200,
+                    "timeout": 6000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战跳过索敌"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战开始出征补点",
+                        "任务出错"
+                    ]
                 },
                 "决战开始战斗": {
                     "pre_delay": 0,
@@ -126,7 +136,7 @@
                 },
                 "决战开始出征2": {
                     "pre_delay": 0,
-                    "post_delay": 100,
+                    "post_delay": 150,
                     "post_wait_freezes": 0,
                     "roi": [
                         980,
@@ -134,7 +144,17 @@
                         290,
                         100
                     ],
-                    "rate_limit": 200
+                    "rate_limit": 200,
+                    "timeout": 6000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战跳过索敌2"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战开始出征补点2",
+                        "任务出错"
+                    ]
                 },
                 "决战阵型2": {
                     "pre_delay": 0,
@@ -157,7 +177,7 @@
                 },
                 "决战开始出征BOSS": {
                     "pre_delay": 0,
-                    "post_delay": 100,
+                    "post_delay": 150,
                     "post_wait_freezes": 0,
                     "roi": [
                         980,
@@ -165,11 +185,21 @@
                         290,
                         100
                     ],
-                    "rate_limit": 200
+                    "rate_limit": 200,
+                    "timeout": 6000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战跳过索敌BOSS"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战开始出征补点BOSS",
+                        "任务出错"
+                    ]
                 },
                 "决战开始出征BOSS2": {
                     "pre_delay": 0,
-                    "post_delay": 100,
+                    "post_delay": 150,
                     "post_wait_freezes": 0,
                     "roi": [
                         980,
@@ -177,7 +207,17 @@
                         290,
                         100
                     ],
-                    "rate_limit": 200
+                    "rate_limit": 200,
+                    "timeout": 6000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战跳过索敌BOSS2"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战开始出征补点BOSS2",
+                        "任务出错"
+                    ]
                 },
                 "决战阵型BOSS": {
                     "pre_delay": 0,
@@ -219,7 +259,7 @@
                 },
                 "决战开始出征3": {
                     "pre_delay": 0,
-                    "post_delay": 100,
+                    "post_delay": 150,
                     "post_wait_freezes": 0,
                     "roi": [
                         980,
@@ -227,7 +267,17 @@
                         290,
                         100
                     ],
-                    "rate_limit": 200
+                    "rate_limit": 200,
+                    "timeout": 6000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战跳过索敌3"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战开始出征补点3",
+                        "任务出错"
+                    ]
                 },
                 "决战阵型3": {
                     "pre_delay": 0,
@@ -250,7 +300,7 @@
                 },
                 "决战开始出征BOSS3": {
                     "pre_delay": 0,
-                    "post_delay": 100,
+                    "post_delay": 150,
                     "post_wait_freezes": 0,
                     "roi": [
                         980,
@@ -258,7 +308,17 @@
                         290,
                         100
                     ],
-                    "rate_limit": 200
+                    "rate_limit": 200,
+                    "timeout": 6000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战跳过索敌BOSS3"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战开始出征补点BOSS3",
+                        "任务出错"
+                    ]
                 },
                 "决战阵型BOSS3": {
                     "pre_delay": 0,
@@ -281,7 +341,7 @@
                 },
                 "决战开始出征4": {
                     "pre_delay": 0,
-                    "post_delay": 100,
+                    "post_delay": 150,
                     "post_wait_freezes": 0,
                     "roi": [
                         980,
@@ -289,7 +349,17 @@
                         290,
                         100
                     ],
-                    "rate_limit": 200
+                    "rate_limit": 200,
+                    "timeout": 6000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战跳过索敌4"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战开始出征补点4",
+                        "任务出错"
+                    ]
                 },
                 "决战阵型4": {
                     "pre_delay": 0,
@@ -312,7 +382,7 @@
                 },
                 "决战开始出征BOSS4": {
                     "pre_delay": 0,
-                    "post_delay": 100,
+                    "post_delay": 150,
                     "post_wait_freezes": 0,
                     "roi": [
                         980,
@@ -320,7 +390,17 @@
                         290,
                         100
                     ],
-                    "rate_limit": 200
+                    "rate_limit": 200,
+                    "timeout": 6000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战跳过索敌BOSS4"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战开始出征补点BOSS4",
+                        "任务出错"
+                    ]
                 },
                 "决战阵型BOSS4": {
                     "pre_delay": 0,
@@ -373,27 +453,51 @@
                 },
                 "决战决策1": {
                     "pre_delay": 0,
-                    "post_delay": 0,
-                    "post_wait_freezes": 0,
-                    "rate_limit": 150
+                    "post_delay": 250,
+                    "post_wait_freezes": 150,
+                    "rate_limit": 150,
+                    "roi": [
+                        840,
+                        610,
+                        220,
+                        100
+                    ]
                 },
                 "决战决策2": {
                     "pre_delay": 0,
-                    "post_delay": 0,
-                    "post_wait_freezes": 0,
-                    "rate_limit": 150
+                    "post_delay": 250,
+                    "post_wait_freezes": 150,
+                    "rate_limit": 150,
+                    "roi": [
+                        840,
+                        610,
+                        220,
+                        100
+                    ]
                 },
                 "决战决策3": {
                     "pre_delay": 0,
-                    "post_delay": 0,
-                    "post_wait_freezes": 0,
-                    "rate_limit": 150
+                    "post_delay": 250,
+                    "post_wait_freezes": 150,
+                    "rate_limit": 150,
+                    "roi": [
+                        840,
+                        610,
+                        220,
+                        100
+                    ]
                 },
                 "决战决策4": {
                     "pre_delay": 0,
-                    "post_delay": 0,
-                    "post_wait_freezes": 0,
-                    "rate_limit": 150
+                    "post_delay": 250,
+                    "post_wait_freezes": 150,
+                    "rate_limit": 150,
+                    "roi": [
+                        840,
+                        610,
+                        220,
+                        100
+                    ]
                 },
                 "决战检测经验将满": {
                     "pre_delay": 0,
@@ -457,6 +561,997 @@
                     "post_wait_freezes": 0,
                     "rate_limit": 150,
                     "repeat": 1
+                },
+                "决战请选择前进点": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战前进点选择X1",
+                        "决战前进点窗口已关闭"
+                    ],
+                    "on_error": [
+                        "决战前进点窗口已关闭",
+                        "任务出错"
+                    ]
+                },
+                "决战续打选择前进点": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战前进点选择X1": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 8000,
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战前进点补点",
+                        "任务出错"
+                    ]
+                },
+                "决战确认前进点": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 5000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战前进点窗口已关闭"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战前进点窗口已关闭",
+                        "决战确认前进点补点",
+                        "任务出错"
+                    ]
+                },
+                "选择前进点A1": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "前进点确认A1": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战前进点A1": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战确认A1": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 5000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战前进点窗口已关闭"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战前进点窗口已关闭",
+                        "决战确认前进点补点",
+                        "任务出错"
+                    ]
+                },
+                "决战进入编队界面": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战进入编队界面2": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战进入编队界面3": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战进入编队界面4": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战进入编队界面BOSS": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战进入编队界面BOSS2": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战进入编队界面BOSS3": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战检测紫貂技能3": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 250,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战检测等级大于8": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 250,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战切换策略": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战退出添加保险": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ]
+                },
+                "决战退出添加BOSS保险": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "roi": [
+                        980,
+                        610,
+                        290,
+                        100
+                    ]
+                },
+                "决战进入编队": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "roi": [
+                        840,
+                        610,
+                        220,
+                        100
+                    ],
+                    "timeout": 4000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战进入编队已离页",
+                        "决战进入编队遇弹窗"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战进入编队补点",
+                        "任务出错"
+                    ]
+                },
+                "决战检查编队": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000,
+                    "roi": [
+                        840,
+                        610,
+                        220,
+                        100
+                    ]
+                },
+                "决战退出编队": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战自动补给": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战自动补给2": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战自动补给3": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战自动补给4": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战添加舰船": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 5000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战添加舰船已离页"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战添加舰船补点",
+                        "任务出错"
+                    ]
+                },
+                "决战添加舰船2": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 5000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战添加舰船2已离页"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战添加舰船2补点",
+                        "任务出错"
+                    ]
+                },
+                "决战添加舰船3": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战添加舰船BOSS": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 5000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战添加舰船BOSS已离页"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战添加舰船BOSS补点",
+                        "任务出错"
+                    ]
+                },
+                "决战优先添加": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战优先添加BOSS": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战次级添加": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战次级添加BOSS": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战退出添加": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战退出添加BOSS": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战使用紫貂技能": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 250,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战使用紫貂技能2": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 250,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战确认通关": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战点击确认通关": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战再次确认通关": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战奖励舰船": {
+                    "pre_delay": 0,
+                    "post_delay": 150,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战确认通关2": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战点击确认通关2": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战再次确认通关2": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战奖励舰船2": {
+                    "pre_delay": 0,
+                    "post_delay": 150,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战确认通关3": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战点击确认通关3": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战再次确认通关3": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战奖励舰船3": {
+                    "pre_delay": 0,
+                    "post_delay": 150,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战确认通关4": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战点击确认通关4": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战再次确认通关4": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战奖励舰船4": {
+                    "pre_delay": 0,
+                    "post_delay": 150,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "repeat": 1
+                },
+                "决战招募识别": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战招募识别1",
+                        "决战招募识别2",
+                        "决战招募识别3",
+                        "决战招募识别4",
+                        "决战招募刷新",
+                        "关闭招募",
+                        "决战招募窗口已关闭"
+                    ],
+                    "on_error": [
+                        "决战招募窗口已关闭",
+                        "任务出错"
+                    ]
+                },
+                "决战招募识别1": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "检查重复1": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "招募可用1": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "战备舰队获取确定": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 5000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战招募窗口已关闭"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战招募窗口已关闭",
+                        "战备舰队获取确定补点",
+                        "任务出错"
+                    ]
+                },
+                "决战招募识别2": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "检查重复2": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "招募可用2": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募识别3": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "检查重复3": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "招募可用3": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募识别4": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "检查重复4": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "招募可用4": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募刷新": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 250,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "关闭招募": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 5000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战招募窗口已关闭"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战招募窗口已关闭",
+                        "关闭招募补点",
+                        "任务出错"
+                    ]
+                },
+                "决战凹开局刷新": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 250,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战寻找特定舰船": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战寻找+11": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战寻找+12": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战寻找+13": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战寻找+14": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战寻找+15": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战随机招募": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募识别12": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "检查重复12": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募识别22": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "检查重复22": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募识别1-12": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募识别2-12": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募识别32": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "检查重复32": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募识别3-12": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募识别42": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "检查重复42": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募识别4-12": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募刷新2": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 250,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战招募": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 30000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战招募1",
+                        "决战招募2",
+                        "决战招募3",
+                        "决战招募4",
+                        "决战招募刷新3",
+                        "决战招募5",
+                        "关闭招募",
+                        "决战招募窗口已关闭"
+                    ],
+                    "on_error": [
+                        "决战招募窗口已关闭",
+                        "任务出错"
+                    ]
+                },
+                "决战招募1": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募可用1": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募2": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募可用2": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募3": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募可用3": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募4": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募可用4": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募5": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战招募刷新3": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 250,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "决战招募确定": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "timeout": 5000,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战招募窗口已关闭"
+                    ],
+                    "on_error": [
+                        "[JumpBack]重新连接",
+                        "决战招募窗口已关闭",
+                        "战备舰队获取确定补点",
+                        "任务出错"
+                    ]
+                },
+                "决战沉默战士E6完成": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "roi": [
+                        540,
+                        610,
+                        280,
+                        105
+                    ]
+                },
+                "进入沉默战士决战E6-1": {
+                    "pre_delay": 0,
+                    "post_delay": 250,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战沉默战士E6-2": {
+                    "pre_delay": 0,
+                    "post_delay": 250,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战沉默战士E6-22": {
+                    "pre_delay": 0,
+                    "post_delay": 250,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "进入沉默战士决战E6-3": {
+                    "pre_delay": 0,
+                    "post_delay": 250,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战沉默战士E6-3": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "上次选船": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "roi": [
+                        1050,
+                        230,
+                        220,
+                        120
+                    ]
+                },
+                "上次选船确认": {
+                    "pre_delay": 0,
+                    "post_delay": 250,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "roi": [
+                        1070,
+                        595,
+                        190,
+                        105
+                    ]
+                },
+                "战备舰队获取": {
+                    "pre_delay": 0,
+                    "post_delay": 0,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "roi": [
+                        450,
+                        20,
+                        400,
+                        100
+                    ]
+                },
+                "检查开局舰船1": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "检查开局舰船2": {
+                    "pre_delay": 0,
+                    "post_delay": 200,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "战备舰队获取刷新": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 250,
+                    "rate_limit": 150,
+                    "timeout": 30000
+                },
+                "初始确定": {
+                    "pre_delay": 0,
+                    "post_delay": 250,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "roi": [
+                        660,
+                        615,
+                        250,
+                        100
+                    ]
+                },
+                "决战凹开局确定": {
+                    "pre_delay": 0,
+                    "post_delay": 250,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150,
+                    "roi": [
+                        660,
+                        615,
+                        250,
+                        100
+                    ]
+                },
+                "自动决战": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "点击决战": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "决战沉默战士": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "检查副官": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
+                },
+                "更换副官": {
+                    "pre_delay": 0,
+                    "post_delay": 300,
+                    "post_wait_freezes": 0,
+                    "rate_limit": 150
                 }
             }
         }

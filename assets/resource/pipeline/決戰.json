@@ -494,7 +494,8 @@
             "[JumpBack]重新连接",
             "上次选船",
             "选择前进点A1",
-            "战备舰队获取"
+            "战备舰队获取",
+            "决战续打选择前进点"
         ],
         "on_error": [
             "决战识别boss点",
@@ -503,6 +504,26 @@
         ],
         "focus": {
             "Node.Recognition.Succeeded": "进入第一关"
+        }
+    },
+    "决战续打选择前进点": {
+        "recognition": "OCR",
+        "expected": "请选择前进点",
+        "roi": [
+            569,
+            493,
+            139,
+            39
+        ],
+        "next": [
+            "[JumpBack]重新连接",
+            "[JumpBack]决战前进点选择X1",
+            "决战识别boss点",
+            "决战检查编队",
+            "决战解装"
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": "续打选择前进点"
         }
     },
     "战备舰队获取": {
@@ -2640,12 +2661,7 @@
     },
     "决战检测等级": {
         "recognition": "OCR",
-        "expected": [
-            "Lv\\.9",
-            "Lv\\.10",
-            "Max"
-        ],
-        "inverse": true,
+        "expected": "Lv\\.([2-8]|1([^0-9]|$))",
         "roi": [
             24,
             587,
