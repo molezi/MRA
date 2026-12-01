@@ -140,4 +140,10 @@ class EnhancementTests(unittest.TestCase):
         self.assertEqual(len(calls),len(reco['船位表']))
 
 
+    def test_failure_node_stops_the_task(self):
+        nodes=json.loads((ROOT/'assets/resource/pipeline/拆船与强化.json').read_text('utf-8'))
+        self.assertEqual(nodes['强化识别失败']['action'],'StopTask')
+        self.assertEqual(nodes['强化识别失败'].get('next',[]),[])
+
+
 if __name__=='__main__':unittest.main()

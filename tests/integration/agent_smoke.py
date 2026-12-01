@@ -162,8 +162,10 @@ def main():
                 other_child.wait(timeout=8)
 
             screen.clicks=[]
+            # MaaFramework 5.16 no longer lists a StopTask node in the task detail, so the
+            # fixture ends with DoNothing; test_enhancement checks the real node stops the task.
             detail=run('SmokeUnknown',{'SmokeUnknown':{'recognition':values({'status':'unknown'}),'action':action('apply_ship_selection')},
-                    '强化识别失败':{'action':'StopTask'}})
+                    '强化识别失败':{'action':'DoNothing','next':[]}})
             assert not screen.clicks
             assert '强化识别失败' in [n.name for n in detail.nodes]
             print('PASS enhancement unknown: no click and explicit failure path',flush=True)
